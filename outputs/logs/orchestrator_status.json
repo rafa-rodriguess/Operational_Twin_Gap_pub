@@ -4059,33 +4059,45 @@
           "sha256": "6fc68358c11bb2eb962028ceb8889c353b1b2953c013f60ef7102c5a78e32da1"
         }
       ]
+    },
+    {
+      "run_id": "6ede609a171841a88f90509bf929a4b8",
+      "stage_id": "38",
+      "started_at_utc": "2026-12-02T10:38:44+00:00",
+      "finished_at_utc": "2026-12-02T10:39:03+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "4a64d096613efd490d7e9d50aeae7fad73540ff08c14cecb6f05e6132494d5a3",
+      "post_sot_sha256": "761ac050aba20f6866616a61ceeaf250fb1500cb85892c192b31d6b31ee89167",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s38_otg_monitoring_daily/S38_DIRECTIONAL.csv",
+          "sha256": "cd26dd9014798251dd0fa4209d666a6cc5f0e68819b28a5525339861a0f47725"
+        },
+        {
+          "path": "artifacts/s38_otg_monitoring_daily/S38_SUMMARY.json",
+          "sha256": "be12b5539059ceabb5a8d37ea69195c377aef9b2b7022467430289707a167465"
+        }
+      ]
     }
   ],
   "last": {
-    "run_id": "d46729c398c34492962454995f2a0f6c",
-    "stage_id": "37",
-    "started_at_utc": "2026-12-02T10:18:01+00:00",
-    "finished_at_utc": "2026-12-02T10:18:25+00:00",
+    "run_id": "6ede609a171841a88f90509bf929a4b8",
+    "stage_id": "38",
+    "started_at_utc": "2026-12-02T10:38:44+00:00",
+    "finished_at_utc": "2026-12-02T10:39:03+00:00",
     "status": "GO",
     "error": null,
-    "pre_sot_sha256": "39ff1629de0142ec5e702dba2be054b062db841919f0b0e88b9ee9eeab559af3",
-    "post_sot_sha256": "4a64d096613efd490d7e9d50aeae7fad73540ff08c14cecb6f05e6132494d5a3",
+    "pre_sot_sha256": "4a64d096613efd490d7e9d50aeae7fad73540ff08c14cecb6f05e6132494d5a3",
+    "post_sot_sha256": "761ac050aba20f6866616a61ceeaf250fb1500cb85892c192b31d6b31ee89167",
     "artifact_paths": [
       {
-        "path": "artifacts/s37_symmetric_donor_pool/S37_CELLS.csv",
-        "sha256": "bc8468b519ec8fc4adb80d18390503827c97428f451509ed7db242cd093aa604"
+        "path": "artifacts/s38_otg_monitoring_daily/S38_DIRECTIONAL.csv",
+        "sha256": "cd26dd9014798251dd0fa4209d666a6cc5f0e68819b28a5525339861a0f47725"
       },
       {
-        "path": "artifacts/s37_symmetric_donor_pool/S37_DONOR_STATS.csv",
-        "sha256": "13dffc274cd8c7435462167dec9303595dc5398702532340efda7074ca217778"
-      },
-      {
-        "path": "artifacts/s37_symmetric_donor_pool/S37_NORMALIZATION_CHECK.csv",
-        "sha256": "0c15ad8672db3e274ce8f2d41dd890774578fe364a7e570d3a4668154bd32945"
-      },
-      {
-        "path": "artifacts/s37_symmetric_donor_pool/S37_SUMMARY.json",
-        "sha256": "6fc68358c11bb2eb962028ceb8889c353b1b2953c013f60ef7102c5a78e32da1"
+        "path": "artifacts/s38_otg_monitoring_daily/S38_SUMMARY.json",
+        "sha256": "be12b5539059ceabb5a8d37ea69195c377aef9b2b7022467430289707a167465"
       }
     ]
   },
@@ -4126,7 +4138,8 @@
     "34",
     "35",
     "36",
-    "37"
+    "37",
+    "38"
   ],
   "failed": null
 }

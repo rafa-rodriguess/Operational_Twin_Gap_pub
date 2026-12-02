@@ -5449,6 +5449,300 @@
           "n_bad": 0
         }
       }
+    },
+    "otg_monitoring_daily": {
+      "status": "GO",
+      "finished_at_utc": "2026-12-02T10:38:59+00:00",
+      "models_refit": false,
+      "spec": "docs/method_amendments/OTG_MONITORING_DAILY_FROZEN_SPEC.md",
+      "primary": {
+        "D1_dfar_q95": {
+          "point": 0.02873373682494901,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.02873373682494901,
+            "ci_low": -0.05344335057027068,
+            "ci_high": 0.097153013948754,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          }
+        },
+        "D2_dtpr5_q95": {
+          "point": 0.06906170149278626,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.06906170149278626,
+            "ci_low": -0.008352146453163815,
+            "ci_high": 0.1536487415390502,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          }
+        },
+        "D3_tpr5_local_q95": {
+          "point": 0.36136141810626293,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.36136141810626293,
+            "ci_low": 0.19770261269926612,
+            "ci_high": 0.5415090956676193,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": true
+          }
+        }
+      },
+      "secondary": {
+        "tpr3_local_q95": {
+          "point": 0.31225495760335836,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.31225495760335836,
+            "ci_low": 0.1521924523767564,
+            "ci_high": 0.4912539277025209,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": true
+          }
+        },
+        "tpr10_local_q95": {
+          "point": 0.5804871032937757,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.5804871032937757,
+            "ci_low": 0.3979822552147001,
+            "ci_high": 0.7547977313694383,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": true
+          }
+        },
+        "tpr3_transfer_q95": {
+          "point": 0.35293381693203857,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.3529338169320386,
+            "ci_low": 0.2057790123135198,
+            "ci_high": 0.511366351484557,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": true
+          }
+        },
+        "tpr5_transfer_q95": {
+          "point": 0.43042311959904916,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.43042311959904916,
+            "ci_low": 0.26704990589840083,
+            "ci_high": 0.5974078507519116,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": true
+          }
+        },
+        "tpr10_transfer_q95": {
+          "point": 0.6190809554396706,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.6190809554396706,
+            "ci_low": 0.4384510922335332,
+            "ci_high": 0.780188822152682,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": true
+          }
+        },
+        "dtpr3_q95": {
+          "point": 0.04067885932868019,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.04067885932868019,
+            "ci_low": -0.04723415899247099,
+            "ci_high": 0.11776859738681487,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          }
+        },
+        "dtpr10_q95": {
+          "point": 0.03859385214589482,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.03859385214589482,
+            "ci_low": -0.029392044086001018,
+            "ci_high": 0.11793557062132907,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          }
+        },
+        "far_local_q95": {
+          "point": 0.23382290311673726,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.23382290311673726,
+            "ci_low": 0.10328038748434117,
+            "ci_high": 0.3825935435348204,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": true
+          }
+        },
+        "far_transfer_q95": {
+          "point": 0.2625566399416863,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.2625566399416863,
+            "ci_low": 0.14171389893496675,
+            "ci_high": 0.4037815716212972,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": true
+          }
+        },
+        "dfar_q99": {
+          "point": 0.03102701094782542,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.031027010947825426,
+            "ci_low": -0.07111666680842377,
+            "ci_high": 0.10952219149777342,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          }
+        },
+        "dtpr5_q99": {
+          "point": 0.01262774752370489,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": 0.012627747523704895,
+            "ci_low": -0.11852860896595266,
+            "ci_high": 0.11831824288649949,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          }
+        },
+        "dfar_targetcal_q95": {
+          "point": -0.05063457932742285,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": -0.05063457932742285,
+            "ci_low": -0.16302452033574766,
+            "ci_high": 0.022194284713262413,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          }
+        },
+        "dtpr5_targetcal_q95": {
+          "point": -0.005864499896302252,
+          "n_targets": 13,
+          "n_directions": 35,
+          "ci": {
+            "point": -0.005864499896302252,
+            "ci_low": -0.0968723738714604,
+            "ci_high": 0.06831073524009275,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          }
+        },
+        "n_dfar_gt_0p10": 10,
+        "n_dtpr5_lt_minus_0p10": 9,
+        "median_days_per_direction": 18.0
+      },
+      "interpretation": {
+        "D3": "daily_monitor_too_coarse_at_5pct",
+        "D1": "no_fleet_level_change_detected",
+        "D2": "not_interpreted_monitor_too_coarse"
+      },
+      "validations": {
+        "V1_otg_reconstruction": {
+          "passed": true,
+          "max_abs": 7.222000775186643e-14
+        },
+        "V2_calibration_validation_only": {
+          "passed": true,
+          "n_bad": 0
+        },
+        "V3_zero_derate_tpr_equals_far": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "V4_counts": {
+          "passed": true,
+          "n_directions": 35,
+          "n_targets": 13,
+          "min_days": 1
+        }
+      }
     }
   },
   "artifacts": {
@@ -7377,6 +7671,18 @@
         "sha256": "6fc68358c11bb2eb962028ceb8889c353b1b2953c013f60ef7102c5a78e32da1",
         "bytes": 3616
       }
+    },
+    "otg_monitoring_daily": {
+      "artifacts/s38_otg_monitoring_daily/S38_DIRECTIONAL.csv": {
+        "path": "artifacts/s38_otg_monitoring_daily/S38_DIRECTIONAL.csv",
+        "sha256": "cd26dd9014798251dd0fa4209d666a6cc5f0e68819b28a5525339861a0f47725",
+        "bytes": 19575
+      },
+      "artifacts/s38_otg_monitoring_daily/S38_SUMMARY.json": {
+        "path": "artifacts/s38_otg_monitoring_daily/S38_SUMMARY.json",
+        "sha256": "be12b5539059ceabb5a8d37ea69195c377aef9b2b7022467430289707a167465",
+        "bytes": 7591
+      }
     }
   },
   "stages": {
@@ -7564,6 +7870,11 @@
       "kind": "scientific",
       "status": "GO",
       "finished_at_utc": "2026-12-02T10:18:03+00:00"
+    },
+    "otg_monitoring_daily": {
+      "kind": "scientific",
+      "status": "GO",
+      "finished_at_utc": "2026-12-02T10:38:59+00:00"
     }
   },
   "tables": {},
