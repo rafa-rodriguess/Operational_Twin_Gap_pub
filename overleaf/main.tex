@@ -1,0 +1,343 @@
+% English IEEE INDIN manuscript. Numeric claims are produced by the pipeline.
+% Recommended engine: pdfLaTeX (required by IEEE PDF eXpress workflows).
+% The iftex block below keeps Times under XeLaTeX/LuaLaTeX as well.
+% SoT-ANCHOR convention: every scientific number/result below is preceded by a
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{iftex}
+% Keep Times under every engine. IEEEtran selects Times by itself under
+% pdfLaTeX and LuaLaTeX; XeLaTeX would fall back to Latin Modern (+1 page).
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+\fi
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}
+\fi
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+
+\graphicspath{{./}}
+
+\begin{document}
+
+\title{Same Datasheet, Same Model? Nominal Twins Are a Weak Guide for Model Reuse in PV Fleets}
+
+\author{
+\IEEEauthorblockN{Rafael da Silva\IEEEauthorrefmark{1}\textsuperscript{*},
+Michelle Melo Cavalcante\IEEEauthorrefmark{2},
+João Lucas de Souza Silva\IEEEauthorrefmark{2}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}Eastern University, St. Davids, PA, USA\\
+rafael.dasilva@eastern.edu}
+\IEEEauthorblockA{\IEEEauthorrefmark{2}University of Campinas (UNICAMP), Campinas, Brazil\\
+m211496@dac.unicamp.br; profjl@unicamp.br}
+\IEEEauthorblockA{\textsuperscript{*}Corresponding author}
+}
+
+\maketitle
+
+
+% SoT-ANCHOR: $.results.same_state_twins.revised = {"rq1_plant_balanced":0.004866547787516084,"rq2_plant_balanced_abs_asymmetry":0.029523819975298158,"rq3_D_fleet":0.03181719847782745,"n_computable_directional":35,...}
+% SoT-ANCHOR: $.results.same_state_twins.revised.otg_rel.p75=0.17524676408606432; $.results.same_state_twins.revised.robustness.temporal_placebo={"n_half_above_p95_chrono":5,"n_half_above_p95_interleaved":8,"n_half_directional":35,...}
+% SoT-ANCHOR: $.results.same_state_strengthening.rq3_control_dependence_same_state.state_shared={"n_assignments":32,"n_positive":32,...}; $.results.same_state_strengthening.hgb_same_state.rq1=0.004696171820228184; $.results.same_state_strengthening.reporting.placebo_null_expected_exceedances=1.75
+% SoT-ANCHOR: $.results.otg_full_row.primary.F1_rq1_full.point=0.0067; $.results.rq2_null.primary.chrono.k_exceeding=2, n_pairs=15; $.results.donor_ladder.primary.L4_POOL_minus_TS={"point":-0.0119,"ci":[-0.0229,-0.0032]}; $.results.donor_ladder.secondary.NO_minus_TO={"point":-0.0167}; $.results.symmetric_donor_pool.primary.P2_spearman_donor_consistency=0.916
+\begin{abstract}
+Fleet operators often reuse data-driven expected-power models, the core of many operational digital twins, instead of fitting one per plant, and a plant with the same datasheet in the same region looks like the natural donor. We test that heuristic on BR-PVGen. Models are transferred zero-shot between nominal twins in the same Brazilian state and scored against the target's own model on identical observations. The resulting Operational Twin Gap (OTG) is small on average (0.0049 normalized MAE, target-cluster 95\% interval $[-0.0063,0.0167]$), remains compatible when every target row is scored, and mostly lies within within-plant temporal noise; directional asymmetry exceeds that noise for only 2 of 15 pairs. Twins beat the nearest same-state non-twins, yet a comparison of donor classes suggests that neither the datasheet nor the location reliably identifies a good donor: twins from another state are not distinguishable from same-state twins, non-twins from other states beat those twins, and donor quality tracks the donor plant across target sets (Spearman $\rho=0.92$, 12 donors). A leave-target-out fleet model beats the same-state twin by 0.0119 $[0.0032,0.0229]$, and light target calibration brings the twin to the local model's level. Nominal equivalence is a weak guide for model reuse; pooling and calibration are the dependable defaults.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Digital twins, industrial AI, model reuse, transfer learning, photovoltaic fleets, performance monitoring.
+\end{IEEEkeywords}
+
+\section{Introduction}
+% SoT-SOURCE: $.results.twins.twin_groups = {"path":"artifacts/twins/groups.csv","sha256":"6cacf75298e2e6da203512e2552ae839ed313a18bd29601b75464fb203417a9a"}; G2 nominal power 2.5 MW is stored in this hashed table, not inlined in the SoT.
+Consider an operator commissioning a 2.5~MW tracker plant whose datasheet matches several plants in the same Brazilian state. Performance monitoring needs an expected-power model that maps measured irradiance and temperature to expected output, so that deviations can flag faults or underperformance \cite{garoudja2017statistical,ventura2016utility}. Such data-driven models form the input-output core of many operational digital twins \cite{tao2019digitaltwin}, and building one per asset is costly, so reusing a model learned on an existing asset is attractive \cite{azari2023tlpdm,ghauch2025assetpopulation}. A nearby plant with the same datasheet looks like the safest donor. If the reused model carries extra error, however, that error enters the monitoring baseline directly, raising false alarms or hiding real losses.
+
+% SoT-GAP: the 246-system sample is an external literature fact from \cite{meng2022identical}, not an analysis result represented in artifacts/sot.json.
+That nominally identical assets differ is not, by itself, news. Field monitoring of 246 identical rooftop PV systems found variability exceeding manufacturers' nameplate bandwidth, even between neighboring peers \cite{meng2022identical}. Within one large plant, Silva et al.\ found that a model trained on one nominally identical inverter degraded as the inverter lay farther from the reference solarimetric station, showing that spatial irradiance variability alone can separate apparent twins \cite{silva2025anomaly}. Manufacturing and operating mismatch adds unit-specific losses even under one specification \cite{sako2019mismatch}, and micro-cracks, hotspots, and heterogeneous shading act the same way at cell and module level \cite{winston2021hotspots}. These mechanisms are not captured by the datasheet used for matching.
+
+The transfer literature points in the opposite direction. Same-type wind turbines can share normal-behavior models, sometimes after changing only the alarm threshold \cite{roelofs2024transfer}; PV studies likewise report useful zero-shot or fine-tuned cross-plant transfer \cite{marques2026crossplant,bak2025pvtransfer}. Neither observation settles model interchangeability. A surrogate may absorb physical variability, whereas fine-tuning hides the cost of zero-shot reuse. What remains unmeasured is the limiting operational case: within one broad region, how much does reusing an exact twin's model cost, in which direction, and is the datasheet actually what makes a donor good?
+
+Answering this requires care, because naive comparisons confuse asset differences with geographic and environmental extrapolation. We therefore use \textbf{BR-PVGen} \cite{dejesus2026brpvgen} and require each donor and target to share both the complete technical key and Brazilian federative unit (UF). A source model is scored only where its training data cover the target's conditions, and on exactly those rows it is compared with the target's local model. The difference is the \textbf{Operational Twin Gap (OTG)}. We ask how large it is (\textbf{RQ1}), whether it is directionally symmetric (\textbf{RQ2}), whether same-state twins outperform the nearest same-state non-twins (\textbf{RQ3}), and whether the datasheet or the location identifies good donors at all, compared with a fleet model and a recalibrated twin (\textbf{RQ4}).
+
+This is an exploratory measurement study. We contribute (1) a same-row protocol for the reuse cost between nominal twins, with within-asset noise references and full-row checks; (2) evidence that nominal equivalence is a weak donor-selection signal: the twin gap is mostly within within-plant noise, failures are donor-specific, and non-twins from other states beat twins from other states; and (3) a practical rule for fleets: prefer a leave-target-out fleet model and calibrate any borrowed model once target data exist.
+
+\section{Dataset and Nominal Twins}
+% SoT-ANCHOR: $.results.load.summary = {"metadata_rows":51}
+% SoT-SOURCE: $.results.panel = {"status":"GO","panel":"artifacts/p02c/P02C_PLANT_PANEL.parquet","primary_plants":["PS_002","PS_003","PS_035","PS_039","PS_042","PS_043","PS_044","PS_045","PS_046","PS_047","PS_048","PS_049","PS_050","PS_051"],"primary_groups":["TW_04b9f5d95694","TW_4467a039e00b","TW_88a108921af7"],"scope":"artifacts/scope/PRIMARY_SCOPE.json"}
+% SoT-GAP: the 15-minute cadence, calendar endpoints, seven-state count, and test-row summary 805 [570,3527] are not inlined as scalar entries in artifacts/sot.json; they are dataset/panel facts behind the cited BR-PVGen source and hashed panel/scope artifacts above.
+\textbf{BR-PVGen} \cite{dejesus2026brpvgen} provides plant metadata, generation, and meteorological measurements at 15-minute resolution from March 26, 2024, to June 9, 2025, for 51 PV plants in seven Brazilian states. After primary eligibility (Sec.~\ref{sec:surrogate}), the median primary plant contributed 805 test observations (range 570 to 3,527).
+
+% SoT-ANCHOR: $.results.same_state_twins.rule="exact technical twin key AND same brazil_federative_unit"; $.results.same_state_twins.revised={"n_targets_rq1":13,"n_planned_directional":40,"n_computable_directional":35,"plants_without_same_state_partner":["PS_051"],...}
+Two plants are \textbf{same-state twins} (twins, for short) here when every recorded technical attribute matches---bifacial configuration, nominal power, panel count and area, bifaciality coefficient, panel efficiency, temperature coefficient, and structure type---and both plants are in the same Brazilian federative unit (UF). Numeric fields are compared exactly, without tolerances. The UF restriction is a coarse geographic control chosen to mirror solar-fleet practice: operators normally search for solar comparators in the same region, where regulation, broad climate, and maintenance logistics are more comparable. % SoT-ANCHOR (94 planned directions): unrestricted-key run, $.results...n_expected_directional = 94; the 40 figure is $.results.same_state_twins.revised.n_planned_directional.
+It also prevents a nominal match in a distant regime from defining the primary evidence. The restriction is not free: the technical key alone admits 94 planned directional transfers, whereas requiring a shared UF leaves 40. Finer rules (a kilometre radius, a climate zone) would fragment already small twin sets. Common support then controls the measured operating conditions separately within each direction. UF is not a distance threshold and does not imply site-level climatic equivalence; unobserved microclimate and sensor siting may still differ. Table~\ref{tab:primary-robustness} also reports estimates under the technical key alone. Thirteen plants provide a within-UF partner; the Bahia G2 plant is a singleton under this rule. % SoT-SOURCE: artifacts/p02c/P02C_GROUP_SUMMARY.csv, members_with_core_candidate_complete_case_rows = 0 for TW_7b33a493697b (G3) and TW_f8e8375afe38 (G5).
+No G3 or G5 member has the complete six-feature input of Sec.~\ref{sec:surrogate}, so G3 enters only through a POA+GHI sensitivity and G5 is not evaluated.
+
+% SoT-SOURCE (entire table): $.results.twins.twin_groups = {"path":"artifacts/twins/groups.csv","sha256":"6cacf75298e2e6da203512e2552ae839ed313a18bd29601b75464fb203417a9a"}
+\begin{table}[!t]
+\caption{Nominal twin groups and analytical status.}
+\label{tab:nominal-twin-groups}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccll}
+\toprule
+\textbf{Group} & \textbf{MW} & \textbf{Structure} & \textbf{N} & \textbf{States} & \textbf{Status} \\
+\midrule
+% SoT-ANCHOR: $.results.s11_phase1.a4_by_group[0] = {"twin_group":"G1","group_id":"TW_04b9f5d95694","n_targets":2,"n_directional_transfers":2,"plant_balanced_rq1":0.0010783871471068823,"min_target_mean_otg":0.0009569717451765741,"max_target_mean_otg":0.0011998025490371905}; MW/structure/state are only in the hashed table source above.
+G1 & 1 & FIXED & 2 & RJ & Primary \\
+% SoT-ANCHOR: $.results.same_state_twins.revised.by_state has GO n_targets=6 and MS n_targets=3; $.results.same_state_twins.revised.plants_without_same_state_partner=["PS_051"].
+G2-GO & 2.5 & TRACKER & 6 & GO & Primary \\
+G2-MS & 2.5 & TRACKER & 3 & MS & Primary \\
+G2-BA & 2.5 & TRACKER & 1 & BA & No within-UF pair \\
+% SoT-ANCHOR: $.results.s11_phase3_a1_g3 = {"status":"S11_PHASE3_A1_G3_MATERIALIZED","group_id":"TW_7b33a493697b","n_plants":8,...,"features":["poa_irradiance_wm2","ghi_irradiance_wm2"],"n_directed":56,...}; MW/structure/state are only in the hashed table source above.
+G3 & 2 & FIXED & 8 & SP & Secondary 2-feature sensitivity \\
+% SoT-ANCHOR: $.results.s11_phase1.a4_by_group[2] = {"twin_group":"G4","group_id":"TW_88a108921af7","n_targets":2,"n_directional_transfers":2,"plant_balanced_rq1":-0.008920638042364377,"min_target_mean_otg":-0.013253571979140621,"max_target_mean_otg":-0.0045877041055881335}; MW/structure/state are only in the hashed table source above.
+G4 & 4 & TRACKER & 2 & SP & Primary \\
+% SoT-ANCHOR: $.results.twins.non_evaluable_group = "TW_f8e8375afe38"; the SoT does not explicitly bind this ID to label G5, and N/MW/structure/state are not inlined.
+G5 & 3 & FIXED & 8 & SP & Excluded (non-evaluable) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Method}
+\subsection{Operational Surrogate}
+\label{sec:surrogate}
+% SoT-SOURCE: $.results.models.model_protocol = "artifacts/s04/S04_MODEL_PROTOCOL.json"; $.artifacts.models["artifacts/s04/S04_MODEL_PROTOCOL.json"] contains its path, SHA-256, and byte count.
+% SoT-ANCHOR: $.results.rq1_rq2.summary.primary_model_family = "SplineRidge"
+% SoT-SOURCE: POA>50, coverage>=0.80, six-feature validity, interpolation exclusion, and the 60/20/20 chronological split are primary-protocol parameters in the hashed model/scope artifacts; the SoT does not inline that complete primary entry. The same eligibility scalars are independently inlined for RQ4 at $.scientific_freeze.rq4_source_selection.eligibility.
+Each plant receives its own surrogate, which maps observed conditions to normalized DC power, \(y_{DC}=P_{DC}/P_{nom}\). Inputs are POA, GHI, and GRI irradiance, panel and ambient temperature, and wind speed; plant identity, location, and twin metadata are excluded. Primary observations require POA above 50~W/m$^2$, DC coverage of at least 0.80, valid target and features, and no official interpolation flag, and features are never imputed. Data are split chronologically into 60\% train, 20\% validation, and 20\% test. The primary surrogate is a ridge regression on standardized cubic-spline features (SplineRidge), tuned per plant on validation only. PV output is a smooth, largely monotone function of irradiance and temperature, so a low-variance model keeps OTG from reflecting source overfitting; HistGradientBoosting (HGB), a higher-capacity family, serves as a robustness check.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.62\columnwidth]{figure_01_experimental_concept.pdf}
+\caption{Measurement design. Transfer and local errors are compared on the same target observations inside source-defined common environmental support; \(G^{self}\) is an internal reference, not an equivalence threshold.}
+\label{fig:experimental-concept}
+\end{figure}
+
+\subsection{Comparing Like with Like: Common Support and OTG}
+% SoT-ANCHOR: $.results.rq1_rq2.summary.support_rule = {"id":"CS4","k":5,"q":0.95}
+% SoT-SOURCE: $.results.support.protocol = "artifacts/s05/S05_COMMON_SUPPORT_PROTOCOL.json"; $.results.transfer.transfer_metrics = "artifacts/s06/S06_TRANSFER_METRICS.csv"
+The central design choice is to compare models only where the comparison is fair (Fig.~\ref{fig:experimental-concept}). In short, every OTG is computed in four steps: (i)~fit independent surrogates for the source and the target, each on its own TRAIN period; (ii)~keep only the target test rows that fall inside the source's environmental support; (iii)~score both surrogates on exactly those rows; and (iv)~subtract the local error from the transferred error. Nothing is adapted, recalibrated, or fine-tuned along the way. Source features are scaled by source-TRAIN medians and IQRs, and no target statistic or outcome enters this step. With \(\tau_i\) the 95th percentile of the leave-one-out distance to the fifth nearest neighbor within source TRAIN, a target test row \(x\) is supported when
+\begin{equation}
+d_5(x,X_i^{train}) \leq \tau_i .
+\end{equation}
+For source \(i\), target \(j\), their surrogates \(f_i\) and \(f_j\), and the supported target test set \(D_{j|i}^{test}\),
+\begin{equation}
+\mathrm{OTG}_{i\rightarrow j}
+=
+L(f_i,D_{j|i}^{test})
+-
+L(f_j,D_{j|i}^{test}),
+\end{equation}
+where \(L\) is normalized-DC MAE. A positive OTG is an added transfer penalty, and negative values are valid outcomes. We call Eq.~(2) the absolute OTG, in normalized-MAE units; relative OTG divides it by the local error on the same rows, and support retention is the share of the target test set that falls inside source support. Because unsupported rows are excluded, OTG is the reuse cost inside the source's operating envelope; we therefore also report \emph{full-row} OTG, Eq.~(2) over every eligible target test row. The RQ2 asymmetry is \(|A_{ij}|=|\mathrm{OTG}_{i\rightarrow j}-\mathrm{OTG}_{j\rightarrow i}|\). Fleet summaries are \emph{plant-balanced}: OTG is averaged first within each target plant and then across plants, so that G2's many pairs do not dominate, and each \(|A_{ij}|\) is credited to both plants of its pair before the same two-step average.
+
+% SoT-SOURCE: $.results.models = {"status":"GO","message":"GO — S04 LOCAL MODELS AND GSELF COMPLETE","model_protocol":"artifacts/s04/S04_MODEL_PROTOCOL.json","local_test_predictions":"artifacts/s04/S04_LOCAL_TEST_PREDICTIONS.parquet"}
+% SoT-SOURCE: $.artifacts.models["artifacts/s04/S04_GSELF_COMPONENTS.csv"] = {"path":"artifacts/s04/S04_GSELF_COMPONENTS.csv","sha256":"1258369c2e443fa36779f53226ca0093648717b5f9c8994671200894c1d74a9d","bytes":10877,...}; the three-block construction is not inlined.
+As an internal scale, \(G_j^{self}\) is the mean signed change in plant \(j\)'s test MAE when its local model is refit three times, each time omitting one of three chronological TRAIN blocks. It captures how much a plant's own model depends on which part of its history is available. Since it is computed on the full test set, \(G^{self}\) serves as a qualitative reference, and no a priori equivalence margin was defined.
+
+\subsection{Matched Controls and Uncertainty}
+\label{sec:matched-controls}
+% SoT-ANCHOR: $.results.same_state_twins.revised={"n_rq3_targets":10,"rq3_D_fleet":0.03181719847782745,...}; $.results.rq3.support_alignment="B_PAIRWISE_INTERSECTION"; $.results.rq3.contrast_orientation="CONTROL_MINUS_TWIN".
+RQ3 compares twins with the \textbf{nearest available} non-twin controls, chosen with replacement by a lexicographic technical hierarchy (same structure first, then the smallest differences in nominal power, panel efficiency, bifaciality, panel count, area, and temperature coefficient). Both twin and non-twin donors must be in the target's UF, with no cross-state fallback. This leaves 10 RQ3 targets; MS has no same-UF non-twin. % SoT-ANCHOR: $.results.same_state_strengthening.rq3_control_differences; $.results.rq3.excluded (PS_045-047: NO_SAME_STATE_CONTROL).
+One control serves each group: PS\_005 for the six GO targets, PS\_007 for RJ, and PS\_008 for SP. All controls preserve bifacial status and coefficients and differ in panel count, area, and efficiency; the GO control also differs in nominal power (2.0 vs.\ 2.5~MW), and the RJ control is a tracker, as is every RJ non-twin, whereas G1 is fixed. Twin and control OTGs are evaluated on the intersection of their support masks, and the \emph{twin advantage}
+\begin{equation}
+\delta_{ij}=\mathrm{OTG}_{control\rightarrow j}-\mathrm{OTG}_{i\rightarrow j}
+\end{equation}
+is positive when the twin is the better donor. Its mean over the twin donors of target \(j\) is \(\Delta_j\), and the fleet advantage averages \(\Delta_j\) equally across targets.
+
+% SoT-ANCHOR: $.results.same_state_twins.revised.rq1_cluster_ci={"method":"TARGET_CLUSTER_PERCENTILE","n_boot":5000,"ci_low":-0.006272734162348957,"ci_high":0.016682658418722573,...}; $.results.same_state_twins.revised.rq3_cluster_ci={"ci_low":0.014433529280421502,"ci_high":0.04884941609099818,...}.
+For RQ1 and RQ3, 95\% uncertainty intervals use a 5,000-replicate target-cluster percentile bootstrap. Whole targets, not individual time rows, are resampled so repeated observations and multiple donors do not masquerade as independent plants. The intervals quantify sensitivity to the observed target mix; they are not temporal, causal, or superpopulation intervals, and with 9--13 clusters and donors shared across targets they are approximate. RQ2 has 15 bidirectionally computable pairs and is judged against a within-plant noise reference (Sec.~\ref{sec:post-primary-checks}).
+
+\subsection{Donor Classes}
+\label{sec:donor-classes}
+% SoT-SOURCE: $.results.donor_ladder (stage 36) and $.results.symmetric_donor_pool (stage 37); donors scored on full target test rows.
+RQ4 scores every candidate donor zero-shot on the same full test rows of the 13 targets with a same-UF twin, crossing datasheet and location: same-UF twins (TS), twins in another UF (TO), same-UF non-twins (NS), and non-twins in another UF, either primary plants (NO) or the same non-primary pool as NS (NO$'$), which removes any difference in donor pool. Two alternatives replace donor selection: a leave-target-out fleet model trained on the other 13 primary plants (POOL), and TS donors with an affine map fitted on target VALIDATION (CAL). Classes are compared by paired within-target contrasts.
+
+\subsection{Secondary Analyses: Anticipating the Skeptic}
+\label{sec:post-primary-checks}
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness contains temporal_placebo, retention_ge_0_5, adaptive_scaler, matched_duration, calibration, pooled, support_association, and environment.
+A small average gap could be noise, an artifact of support, model family, control choice, or one unusual plant. Every check below is restricted to same-UF twins. \emph{Temporal placebos} split each plant's TRAIN into halves, chronologically or by alternating 7-day blocks, and apply Eq.~(2) with one half-model as ``source'' and the other as ``local'' on the plant's own test rows. Their 95th percentiles across plants are compared with \emph{half-history transfers}, in which source and target are both refit on their most recent TRAIN half, so training size matches; swapping the two halves also gives a placebo for RQ2 asymmetry. The remaining checks are a retention threshold and adaptive scaling; an HGB surrogate on the same directions; leave-one-plant influence; matched TRAIN duration; alternative same-UF controls; the all-SP G3 two-feature sensitivity; environmental-distance diagnostics; and a residual monitor that alarms when the shortfall $\hat y-y$ exceeds the 99th percentile of the model's own VALIDATION shortfalls per row, or the 95th percentile of daily relative shortfalls per day.
+
+\section{Results}
+\subsection{RQ1: How Large Is the Gap Between Exact Twins?}
+% SoT-ANCHOR: $.results.same_state_twins.revised={"n_planned_directional":40,"n_computable_directional":35,"rq1_plant_balanced":0.004866547787516084,...}; $.results.same_state_twins.revised.support_retention={"median":0.5661971830985916,"min":0.08204518430439953,"max":0.9481327800829875,...}.
+Of 40 planned within-UF directional transfers, 35 were computable. All five failures used PS\_048 as source, whose wind-speed IQR in TRAIN was degenerate. The plant-balanced mean OTG was 0.0049 normalized MAE (target-cluster 95\% interval $[-0.0063,0.0167]$), roughly 12~kW for a 2.5~MW G2 plant. Median support retention was 0.566, ranging from 0.082 to 0.948, and the supported rows of a direction spanned a median of 20 test days (16 to 92; median 425 rows). % SoT-ANCHOR: $.results.same_state_strengthening.reporting.supported_test_days={"median":20.0,"min":16.0,"max":92.0}; supported_test_rows.median=425.0; $.results.same_state_twins.baseline.rq1_cluster_ci={"point":0.009723604857785641,"ci_low":0.0025751424232000612,"ci_high":0.01680393568417576}; $.results.same_state_twins.cross_state_secondary={"n_computable_directional":50,"rq1_plant_balanced":0.02146306276440645}.
+% SoT-ANCHOR: $.results.otg_full_row.primary={"F1_rq1_full":{"point":0.006685732889861195,"ci_low":-0.006674548408436788,"ci_high":0.020392871456309972},"F3_rq1_out":{"point":0.007280309586024677}}.
+Scored on every target test row, the gap was 0.0067 $[-0.0067,0.0204]$, and 0.0073 on unsupported rows alone, so the support restriction does not hide a materially larger average cost. Under the technical key alone, RQ1 was 0.0097 over 85 directions.
+
+% SoT-ANCHOR: $.results.same_state_twins.revised.otg_abs={"median":0.0037625795021312483,"mean":0.0057464093059656895,"min":-0.0397182861422483,"max":0.10737278000357282,...}; $.results.same_state_twins.revised.otg_rel={"median":0.05747287774815251,"p75":0.17524676408606432,"max":2.3269209560432285,...}.
+% SoT-ANCHOR: $.results.same_state_twins.revised.max_relative_direction={"source_plant_id":"PS_047","target_plant_id":"PS_045","state":"MS","otg_abs":0.10737278000357282,"otg_rel":2.3269209560432285,"support_retention":0.7486338797814208}.
+The average still hides a long tail. The median of absolute OTG was 0.0038 and the directional mean 0.0057, with values from $-0.0397$ to $0.1074$. Relative OTG had a median of 0.0575 and a 75th percentile of 0.1752 (Fig.~\ref{fig:relative-otg}a). The maximum, PS\_047$\rightarrow$PS\_045 within MS, added 2.3269 times the local error (absolute OTG 0.1074; retention 0.749).
+
+% SoT-ANCHOR: $.results.same_state_twins.figures includes "paper/figure_01_relative_otg.pdf"; $.results.same_state_twins.revised.robustness.temporal_placebo contains the two p95 references.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figure_01_relative_otg.pdf}
+\caption{Within-UF OTG distributions. (a) Relative OTG for 35 directions; dashed line: 75th percentile (0.175). (b) Half-history absolute OTG; vertical lines: chronological and interleaved within-plant placebo 95th percentiles.}
+\label{fig:relative-otg}
+\end{figure}
+
+% SoT-ANCHOR: $.results.same_state_twins.revised.by_state; $.results.same_state_twins.revised.source_spread={"n_targets":9,"median":0.02278174451457774,"max":0.10678748263521554,"max_target":"PS_045",...}.
+Targets and donors differ more than the fleet mean suggests. Plant-balanced OTG was 0.0011 in RJ, 0.0042 in GO, 0.0179 in MS, and $-0.0089$ in SP. For the nine targets with at least two within-UF donors, the median best-to-worst spread was 0.0228 and reached 0.1068 for PS\_045. Even after geographic restriction, the datasheet does not identify a unique interchangeable donor.
+
+Fig.~\ref{fig:operational-twin-map} shows the four within-UF transfer matrices; the PS\_045/PS\_047 directions in MS hold both the largest OTG and the largest asymmetry.
+
+% SoT-ANCHOR: $.results.same_state_twins.figures includes "paper/figure_02_otg_gself_strip.pdf".
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.94\textwidth]{figure_02_otg_gself_strip.pdf}
+\caption{Directional OTG for same-state twins under the primary support rule, faceted by UF with a common color scale. Gray cells are undefined diagonals or non-computable directions; the dashed frame marks PS\_048 as source, and orange frames mark the PS\_045/PS\_047 directions. The \(G^{self}\) strips are within-asset references, not thresholds.}
+\label{fig:operational-twin-map}
+\end{figure*}
+
+\subsection{RQ2: Does the Gap Depend on Direction?}
+% SoT-ANCHOR: $.results.same_state_twins.revised.asymmetry_abs.p75=0.03898550867683573.
+% SoT-ANCHOR: $.results.same_state_twins.revised={"n_unordered_pairs":20,"n_computable_pairs":15,"rq2_plant_balanced_abs_asymmetry":0.029523819975298158,...}; $.results.same_state_twins.revised.asymmetry_abs={"median":0.010645168809641309,"max":0.13718300261628877,...}; $.results.same_state_twins.revised.max_asymmetry_pair={"plant_a":"PS_045","plant_b":"PS_047","state":"MS",...}.
+Of 20 unordered within-UF pairs, 15 were computable in both directions. Median absolute asymmetry was 0.0106 normalized MAE, with a maximum of 0.1372 for PS\_045/PS\_047 in MS, and plant-balanced mean absolute asymmetry was 0.0295; the mean is pulled up by that pair and a heavy upper tail (75th percentile 0.0390), so the median is the typical value. % SoT-ANCHOR: $.results.rq2_null.primary={"chrono":{"placebo_p95":0.053823149319548735,"k_exceeding":2,"n_pairs":15,"binomial_upper_tail":0.17095253550359918},"interleaved":{"placebo_p95":0.05865007021234227,"k_exceeding":2}}.
+Against the half-swap placebo (95th percentiles 0.0538 chronological, 0.0587 interleaved), only PS\_045/PS\_047 and PS\_046/PS\_047 exceed within-plant noise in both schemes, against 0.75 pairs expected by chance (binomial tail 0.171). Directional asymmetry is therefore concentrated in specific pairs rather than a general property of twins.
+
+\subsection{RQ3: Are Twins Better Donors Than Non-Twins?}
+% SoT-ANCHOR: $.results.same_state_twins.revised={"rq3_D_fleet":0.03181719847782745,"n_rq3_targets":10,"n_rq3_positive_targets":8,"n_rq3_negative_targets":2,...}; $.results.same_state_twins.revised.rq3_cluster_ci={"ci_low":0.014433529280421502,"ci_high":0.04884941609099818,...}.
+On average, yes. All 10 targets were computable, and the target-balanced twin advantage was 0.0318 normalized MAE; its target-cluster 95\% interval was $[0.0144,0.0488]$. Eight target estimates were positive (Fig.~\ref{fig:twin-vs-control}). The two SP/G4 targets were not: PS\_035 favored the control ($-0.0212$) and PS\_039 was a tie ($-0.0001$), while RJ/G1 and all six GO/G2 targets favor their within-UF twins. % SoT-ANCHOR: $.results.same_state_strengthening.rq3_control_dependence_same_state={"primary_reconstruction":{"fleet":0.03181719847782745},"state_shared":{"n_assignments":32,"n_positive":32,"min":0.030538595144844714,"max":0.06719893867989814},"leave_one_control_out":{"n_estimable":12,"n_positive":12,"min":0.03507722827968498,"max":0.05291751207724114}}.
+The result does not hinge on the fixed controls. Across all 32 assignments of one admissible same-UF non-twin per UF, the fleet advantage stayed positive, from 0.0305 to 0.0672; averaging all admissible controls and dropping each one in turn kept it between 0.0351 and 0.0529 (12 of 12 positive). The primary mapping thus sits near the conservative end. Whether this advantage comes from the shared datasheet is the question of RQ4.
+
+% SoT-ANCHOR: $.results.same_state_twins.figures includes "paper/figure_03_rq3.pdf"; $.results.same_state_twins.revised.rq3_targets contains the 10 plotted target values.
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figure_03_rq3.pdf}
+\caption{Target-level twin advantage (control minus twin OTG) under within-UF eligibility. Positive values favor the twin; shading is the target-cluster 95\% fleet interval and the dashed line its mean.}
+\label{fig:twin-vs-control}
+\end{figure}
+
+\subsection{RQ4: Do Datasheet or Location Identify Good Donors?}
+\label{sec:rq4}
+% SoT-ANCHOR: $.results.donor_ladder.secondary.levels (POOL,CAL,NO,TS,TO,NS: point and ci); $.results.symmetric_donor_pool.levels.NO_prime={"point":0.026043824108614652,"ci_low":0.014885880339040418,"ci_high":0.034837742594036845}.
+\begin{table}[!t]
+\caption{Donor classes scored zero-shot on identical full test rows (OTG vs.\ the target's own model; negative is better).}
+\label{tab:donor-ladder}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llllc}
+\toprule
+\textbf{Class} & \textbf{Datasheet} & \textbf{UF} & \textbf{OTG [95\% CI]} & \textbf{Tgts} \\
+\midrule
+POOL & fleet & fleet & $-0.0063$ $[-0.0154,0.0016]$ & 13 \\
+CAL (TS + affine) & same & same & $-0.0037$ $[-0.0109,0.0023]$ & 13 \\
+NO & other & other & $0.0026$ $[-0.0071,0.0109]$ & 13 \\
+TS & same & same & $0.0055$ $[-0.0079,0.0193]$ & 13 \\
+TO & same & other & $0.0165$ $[0.0022,0.0290]$ & 9 \\
+NO$'$ (non-primary) & other & other & $0.0260$ $[0.0149,0.0348]$ & 13 \\
+NS (non-primary) & other & same & $0.0549$ $[0.0342,0.0745]$ & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SoT-ANCHOR: $.results.donor_ladder.primary.L1_TO_minus_TS={"point":0.005262673690699178,"ci_low":-0.014152961240798111,"ci_high":0.02123242086790337}; $.results.donor_ladder.secondary.NO_minus_TO={"point":-0.016718467902289796,"ci_low":-0.023080788491246663,"ci_high":-0.009483598368762216}; $.results.symmetric_donor_pool.primary={"P1_NS_minus_NOprime":{"point":0.025143075707302665,"ci_low":0.007202583921943039,"ci_high":0.04166458305635015},"P2_spearman_donor_consistency":0.916,"P3_go_controls":{"PS_012":{"rank_worst_first":2},"PS_005":{"rank_worst_first":4}}}.
+Table~\ref{tab:donor-ladder} compares donor classes on identical rows. Location did not separate twins: on identical targets and rows, twins from another UF were not distinguishable from same-UF twins ($0.0053$ $[-0.0142,0.0212]$, 9 targets), so the higher cross-state OTG in Table~\ref{tab:primary-robustness} partly reflects a different target mix. Across UFs the datasheet did not help: for the nine G2 targets, non-twin primary plants from other UFs beat twins from other UFs ($-0.0167$ $[-0.0231,-0.0095]$). Same-UF non-twins were the worst class. Drawn from the same non-primary pool, they were still worse than the other-UF non-twins of each target ($0.0251$ $[0.0072,0.0417]$), but this contrast mixes location with donor identity: each donor's mean OTG on same-UF and on other-UF targets agreed closely (Spearman $\rho=0.92$, 12 donors), and the GO controls PS\_012 and PS\_005 rank second and fourth worst even on other-UF targets. Donor quality thus appears to be largely a property of the donor plant, and non-primary donors are weaker overall (NO$'$ vs.\ NO). RQ3's advantage is therefore at least partly explained by the available controls and cannot be credited to the shared datasheet alone.
+
+% SoT-ANCHOR: $.results.donor_ladder.primary.L4_POOL_minus_TS={"point":-0.01189768298392027,"ci_low":-0.022877610681138336,"ci_high":-0.003242708460171668}.
+Avoiding donor selection worked best. The fleet model beat the same-UF twin by 0.0119 $[0.0032,0.0229]$ and was not distinguishable from the target's own model; an affine map fitted on target VALIDATION brought twins to $-0.0037$.
+
+\subsection{Is the Gap an Artifact?}
+\label{sec:extended-checks}
+Table~\ref{tab:primary-robustness} collects every sensitivity arm; we take the doubts of Sec.~\ref{sec:post-primary-checks} in turn.
+
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.temporal_placebo={"n_plants":13,"n_chrono":12,"n_interleaved":12,"p95_chrono":0.02092130201630419,"p95_interleaved":0.013612091843168746,"half_history_rq1":0.007266695284073942,"n_half_directional":35,"n_half_above_p95_chrono":5,"n_half_above_p95_interleaved":8}.
+\emph{Temporal noise.} Placebo gaps were computable for 12 of 13 plants, with 95th percentiles 0.0209 (chronological) and 0.0136 (interleaved). The within-UF half-history arm gave RQ1 of 0.0073. Five of 35 directions exceeded the chronological reference and eight exceeded the interleaved one (Fig.~\ref{fig:relative-otg}b), against 1.75 expected by chance (5\% of 35). Thus some same-state twins are operationally distinct, while most observed gaps remain within coarse within-plant temporal variability.
+
+\begin{table}[!t]
+\caption{Within-UF primary estimands, geographic scope, and sensitivity arms. The RQ3 target-cluster 95\% interval is [0.0144, 0.0488].}
+\label{tab:primary-robustness}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Analysis} & \textbf{RQ1 OTG} & \textbf{RQ2 $|A|$} & \textbf{RQ3 twin adv.} \\
+\midrule
+% SoT-ANCHOR: $.results.same_state_twins.revised gives the Primary row.
+Primary & 0.0049 & 0.0295 & 0.0318 \\
+\midrule
+\multicolumn{4}{l}{\emph{Geographic scope}} \\
+% SoT-ANCHOR: $.results.same_state_twins.baseline={"rq1_plant_balanced":0.009723604857785641,"rq2_plant_balanced_abs_asymmetry":0.026622430133826737,"rq3_D_fleet":0.0261997195973106,"n_computable_directional":85}.
+Technical key only (85 dir.) & 0.0097 & 0.0266 & 0.0262 \\
+% SoT-ANCHOR: $.results.same_state_twins.cross_state_secondary={"n_computable_directional":50,"rq1_plant_balanced":0.02146306276440645,"rq2_plant_balanced_abs_asymmetry":0.03840084227998004}.
+Cross-state only (50 dir.) & 0.0215 & 0.0384 & --- \\
+\midrule
+\multicolumn{4}{l}{\emph{Validity and structure}} \\
+% SoT-ANCHOR: $.results.same_state_strengthening.hgb_same_state={"rq1":0.004696171820228184,"rq2":0.029841257001640097,"n_directional":35}.
+HGB surrogate & 0.0047 & 0.0298 & --- \\
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.retention_ge_0_5.
+Retention $\geq0.5$ & 0.0031 & 0.0313 & --- \\
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.adaptive_scaler.
+Adaptive scaler (40 dir.) & 0.0040 & 0.0284 & --- \\
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.matched_duration.
+Matched TRAIN duration & 0.0050 & 0.0301 & --- \\
+% SoT-ANCHOR: $.results.s11_phase3_a1_g3 = {...,"n_computable_directed_transfers":56,"rq1_plant_balanced_mean_otg":0.009376330782857482,"rq2_plant_balanced_mean_abs_asymmetry":0.009469542712050007,"rq3_target_balanced_control_minus_twin":0.007769929532634877,...}
+G3, POA+GHI only & 0.0094 & 0.0095 & 0.0078 \\
+\midrule
+\multicolumn{4}{l}{\emph{Deployment benchmarks}} \\
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.calibration.k1.
+Offset recalibration & 0.0021 & 0.0212 & --- \\
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.calibration.k2.
+Affine recalibration & $-0.0023$ & 0.0132 & --- \\
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.pooled.
+Pooled LTO, row / balanced & $-0.0087$\,/\,$-0.0060$ & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.support_association={"absolute":{"rho":-0.28375350140056027,"ci_low":-0.6116277963241337,"ci_high":0.13740119371372642,...},"relative":{"rho":-0.29747899159663865,"ci_low":-0.6195922900663684,"ci_high":0.13158417938190414,...}}.
+\emph{Support.} OTG tended to increase as retention fell, for absolute ($\rho=-0.284$) and relative OTG ($\rho=-0.297$), but both target-cluster intervals span zero. Restricting retention to at least 0.5 gave RQ1=0.0031 and RQ2=0.0313. Adaptive scaling recovered the five missing directions and left the fleet conclusions similar.
+
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.environment={"ed_full_retention":{"rho":-0.8672268907563027,"ci_low":-0.9406345069073305,"ci_high":-0.7096067828338859,...},"mmd_full_retention":{"rho":-0.8969187675070028,...},"ed_supported_otg":{"rho":0.20700280112044817,"ci_low":-0.2734307510399453,"ci_high":0.5179401400743713,...}}.
+\emph{Environment.} Gross within-UF source-target mismatch remained strongly associated with lower retention (Energy Distance $\rho=-0.867$; MMD $\rho=-0.897$). Among supported rows, association with absolute OTG was weak and uncertain (Energy Distance $\rho=0.207$, interval $[-0.273,0.518]$). Geography and support therefore remove distinct forms of environmental mismatch, but neither establishes site-level equivalence.
+
+% SoT-ANCHOR: $.results.same_state_twins.revised.leave_one_plant_rq1={"n":13,"min":0.0012384662495355879,"max":0.00737330884749435,"n_same_sign":13}; $.results.same_state_twins.revised.robustness.matched_duration={"rq1":0.005016764840931299,"rq2":0.030082202776606115,...}.
+% SoT-ANCHOR: $.results.s11_phase3_a1_g3 = {...,"n_computable_directed_transfers":56,"n_bidirectionally_computable_unordered_pairs":28,"rq1_plant_balanced_mean_otg":0.009376330782857482,"rq2_plant_balanced_mean_abs_asymmetry":0.009469542712050007,"rq3_target_balanced_control_minus_twin":0.007769929532634877,...}
+\emph{Influence and structure.} All 13 leave-one-plant RQ1 estimates remained positive, from 0.0012 to 0.0074. The HGB surrogate, scored on the same 35 directions, gave RQ1=0.0047 and RQ2=0.0298, so the gap is not an artifact of the low-capacity primary model. Matching TRAIN duration left RQ1=0.0050 and RQ2=0.0301. The all-SP G3 two-feature sensitivity is in Table~\ref{tab:primary-robustness}.
+
+\subsection{What Should an Operator Do Instead?}
+\label{sec:source-selection-results}
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.calibration={"k1":{"rq1":0.002054410264445928,"rq2":0.02122008662673885},"k2":{"rq1":-0.002282104891198335,"rq2":0.013163449789676282}}; $.results.same_state_twins.revised.robustness.pooled={"row_weighted_otg":-0.008670602507267252,"plant_balanced_otg":-0.006033400396882932}.
+\emph{Calibrate and pool.} On supported rows, calibration and pooling agree with Table~\ref{tab:donor-ladder} (Table~\ref{tab:primary-robustness}).
+
+% SoT-ANCHOR: $.results.otg_monitoring.primary.M1_dfar_q99.ci={"point":0.0017378902335055144,"ci_low":-0.0010783936159464971,"ci_high":0.004809782432054336}; $.results.otg_monitoring.levels.far_transfer_q99.point=0.009544414165396163; far_local_q99.point=0.007806523931890649.
+\emph{Monitoring.} With the monitor of Sec.~\ref{sec:post-primary-checks}, twin reuse changed the row-level alarm rate by 0.0017 $[-0.0011,0.0048]$ (0.0095 vs.\ 0.0078) and the daily rate by $0.0287$ $[-0.0534,0.0972]$. Detection could not be compared: row thresholds were too wide to flag 3--10\% derates, and the daily local monitor flagged only 36\% of days with a 5\% derate (58\% at 10\%) while alarming on 23\% of unperturbed test days. Thresholds calibrated on VALIDATION drift into later periods for both models, which again favors target-side recalibration.
+% SoT-ANCHOR: $.results.otg_monitoring_daily.primary={"D1_dfar_q95":{"point":0.0287,"ci":[-0.0534,0.0972]},"D3_tpr5_local_q95":{"point":0.3614}}; $.results.otg_monitoring_daily.secondary={"tpr10_local_q95":0.5805,"far_local_q95":0.2338}.
+
+\section{Discussion}
+\textbf{Nominal equivalence is a weak guide for model reuse.} The same-state twin gap is small on average, mostly within within-plant noise, and directional only for specific pairs. Twins beat the nearest same-state non-twins, but the donor comparison suggests why: donor quality appears to be largely a property of the donor plant rather than of its datasheet or its state. Twins from another state are not distinguishable from same-state twins, non-twins from other states beat twins from other states, and a weak donor tends to stay weak across targets. The dependable defaults are therefore the ones that avoid choosing a donor: a fleet model, and calibration as soon as target data exist.
+
+% SoT-ANCHOR: $.results.same_state_twins.revised.robustness.temporal_placebo and $.results.same_state_twins.revised.robustness.environment.
+Remaining differences may reflect soiling and maintenance, tracker operation, inverter loading and clipping, degradation and mismatch, and irradiance-sensor alignment \cite{silva2025anomaly,sako2019mismatch,deceglie2023plr,lindig2022bestpractices}. BR-PVGen cannot separate these mechanisms, so OTG is a measure of operational portability, not a causal attribution. The two weakest donors and the outlier twin target also show the lowest normalized output near standard irradiance, which suggests that an operational capacity check could screen donors better than a datasheet; we leave that test to future work.
+
+For fleet-scale industrial AI, the practical lesson is a reuse checklist. (i)~Prefer a leave-target-out fleet model to any single donor. (ii)~If a single donor is needed, do not select it by datasheet or state alone; check its behaviour on other plants. (iii)~Recalibrate on target observations as soon as they exist. (iv)~Validate each direction before using the model as a monitoring baseline.
+
+% SoT-ANCHOR: $.results.same_state_twins.revised={"n_computable_directional":35,"n_targets_rq1":13,"n_rq3_targets":10,...}; $.results.otg_full_row; $.results.donor_ladder; $.results.symmetric_donor_pool.
+These conclusions have clear limits. The evidence comes from one dataset, 13 target plants in four UFs, and 35 computable twin directions, with UF-specific samples as small as two plants. UF membership is only a coarse geographic control. Supported test windows are short (median 20 days), so seasonal effects are not covered. Same-UF non-twins come from a small non-primary pool, one control serves six targets, and the location contrast among non-twins cannot be separated from donor identity. The fleet model beat the twin but was not distinguishable from the target's own model.
+
+\section{Conclusion}
+Return to the operator commissioning an identical plant. Borrowing a same-state sibling's model costs little on average, but the datasheet and the state do not reliably tell good donors from bad ones, and donor quality appears to belong to the donor plant. A leave-target-out fleet model does better than the twin, and light calibration brings a borrowed model to the local model's level. \textbf{Same datasheet does not mean same model; pool first, calibrate early, and validate before trusting any borrowed baseline.}
+
+\section*{Acknowledgment}
+The authors used Claude (Anthropic) to translate author-written text from Portuguese into English, to refine the language, structure, and concision of the manuscript, and to check the consistency of reported numbers against the pipeline's source-of-truth file. The AI system did not generate data, analyses, or results. All AI-assisted text was reviewed and edited by the authors, who take full responsibility for the content of this paper.
+
+\section*{Reproducibility}
+% SoT-ANCHOR: $.protocol_id = "otg_protocol_v1"; $.protocol_sha256 = "13075e5b849b240bf1ad66079f498ca00c27cb6f7c764c16ce1e5a56d9e541ff"; $.artifacts contains per-artifact SHA-256 entries; fixed seeds are recorded in the relevant frozen/result branches.
+% SoT-GAP: the public-code completeness, “used as distributed,” one global fixed-seed invariant, and “every reported number is recorded” assertions are not themselves represented by complete SoT entries; the root SoT currently declares $.status = "partial".
+All code needed to reproduce every analysis, table, and figure in this paper is publicly available at \url{https://github.com/rafa-rodriguess/Operational_Twin_Gap_pub}. BR-PVGen \cite{dejesus2026brpvgen} is used as distributed, without external augmentation. The pipeline follows a fixed protocol (\texttt{otg\_protocol\_v1}) with fixed random seeds, and every reported number is recorded, together with SHA-256 hashes of the protocol and intermediate artifacts, in a machine-readable source-of-truth file distributed with the code.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
