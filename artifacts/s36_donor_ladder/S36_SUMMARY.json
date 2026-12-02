@@ -1,0 +1,660 @@
+{
+  "donor_counts": {
+    "CAL": 40,
+    "CAL_OFFSET": 40,
+    "NO": 84,
+    "NS": 32,
+    "POOL": 13,
+    "POOL_ROW": 13,
+    "TO": 45,
+    "TS": 40
+  },
+  "per_target": {
+    "PS_002": {
+      "CAL": 0.001613834624710403,
+      "CAL_OFFSET": 0.0016361286758292959,
+      "NO": 0.02186982363090721,
+      "NS": 0.0314053313592589,
+      "NS_PRIMARY": 0.03555985182919208,
+      "POOL": 0.0046870104810914776,
+      "POOL_ROW": 0.0023239946886078194,
+      "TS": 0.001347503622097096
+    },
+    "PS_003": {
+      "CAL": 0.012026632888253501,
+      "CAL_OFFSET": 0.01652548569367953,
+      "NO": 0.022395692422753268,
+      "NS": 0.03563079459447779,
+      "NS_PRIMARY": 0.03915644606532669,
+      "POOL": 0.004973730326268029,
+      "POOL_ROW": 0.00217034444206983,
+      "TS": 0.000777290955652557
+    },
+    "PS_035": {
+      "CAL": -0.0034661078203528234,
+      "CAL_OFFSET": -0.001200270064290715,
+      "NO": 0.009072623216424366,
+      "NS": 0.0081652340425229,
+      "NS_PRIMARY": -0.016476288826458928,
+      "POOL": -0.01734039968814667,
+      "POOL_ROW": -0.015498438133207337,
+      "TS": -0.0012563210776487463
+    },
+    "PS_039": {
+      "CAL": -0.030476766991037893,
+      "CAL_OFFSET": -0.02619783332469626,
+      "NO": -0.016768352516317336,
+      "NS": -0.002742049012570847,
+      "NS_PRIMARY": -0.026533394956282916,
+      "POOL": -0.026317913496989906,
+      "POOL_ROW": -0.03163443260053406,
+      "TS": -0.029536568922893747
+    },
+    "PS_042": {
+      "CAL": -0.02271395761498159,
+      "CAL_OFFSET": -0.02141657300270372,
+      "NO": -0.018430131593184015,
+      "NS": 0.06901590649843523,
+      "NS_PRIMARY": 0.048396085660188395,
+      "POOL": -0.019762425498610514,
+      "POOL_ROW": -0.027829018546110376,
+      "TO": 0.009260661370507321,
+      "TS": -0.01604049066316698
+    },
+    "PS_043": {
+      "CAL": -0.018617717439297826,
+      "CAL_OFFSET": -0.02002740067792018,
+      "NO": -0.007807085874742218,
+      "NS": 0.05518959341164863,
+      "NS_PRIMARY": 0.031241882987098638,
+      "POOL": -0.020842312371366988,
+      "POOL_ROW": -0.02163735405643663,
+      "TO": 0.015314060501116274,
+      "TS": -0.0111452512928847
+    },
+    "PS_044": {
+      "CAL": -0.0011084257903435368,
+      "CAL_OFFSET": 0.006141729496199536,
+      "NO": 0.012083576240701388,
+      "NS": 0.08531981937752069,
+      "NS_PRIMARY": 0.06884791833132461,
+      "POOL": 0.012462544029279418,
+      "POOL_ROW": 0.007833080969866749,
+      "TO": 0.032288497240531705,
+      "TS": 0.014626111258650617
+    },
+    "PS_045": {
+      "CAL": 0.00549378246389667,
+      "CAL_OFFSET": 0.024580965732611315,
+      "NO": 0.005967390428783194,
+      "POOL": 0.00025554617902311116,
+      "POOL_ROW": -0.006144111135973095,
+      "TO": 0.007368933399085493,
+      "TS": 0.06251158748609814
+    },
+    "PS_046": {
+      "CAL": -0.0009396964808656184,
+      "CAL_OFFSET": 0.014964466965543023,
+      "NO": 0.0036032175914522575,
+      "POOL": -0.0024732788034965286,
+      "POOL_ROW": -0.004479257836982067,
+      "TO": 0.004884942005493077,
+      "TS": 0.03763408859519315
+    },
+    "PS_047": {
+      "CAL": -0.007029959006793297,
+      "CAL_OFFSET": -0.01071597832714944,
+      "NO": -0.0338935125256138,
+      "POOL": -0.03850646886118769,
+      "POOL_ROW": -0.0389278012675868,
+      "TO": -0.029644919610186764,
+      "TS": -0.031278027698575656
+    },
+    "PS_048": {
+      "CAL": 0.006475395386305161,
+      "CAL_OFFSET": 0.01288051908693244,
+      "NO": 0.012864458178639227,
+      "NS": 0.08918969156514739,
+      "NS_PRIMARY": 0.05161967478671987,
+      "POOL": 0.004699846496089247,
+      "POOL_ROW": 0.0012094104238414422,
+      "TO": 0.041584076904468796,
+      "TS": 0.018171533173573652
+    },
+    "PS_049": {
+      "CAL": 0.004536585039402701,
+      "CAL_OFFSET": 0.012873928888195493,
+      "NO": 0.013639168388610437,
+      "NS": 0.08644174105200077,
+      "NS_PRIMARY": 0.06916626730249607,
+      "POOL": 0.010254008456137303,
+      "POOL_ROW": 0.006835744039080147,
+      "TO": 0.033926665346311224,
+      "TS": 0.014351423754197918
+    },
+    "PS_050": {
+      "CAL": 0.005887093116287355,
+      "CAL_OFFSET": 0.010013463187420845,
+      "NO": 0.009665576816176004,
+      "NS": 0.0912990539685345,
+      "NS_PRIMARY": 0.07688449151940648,
+      "POOL": 0.005366944093291415,
+      "POOL_ROW": -3.5020712718034086e-05,
+      "TO": 0.03317595161410351,
+      "TS": 0.011963830942051895
+    }
+  },
+  "post_result_analysis": true,
+  "primary": {
+    "L1_TO_minus_TS": {
+      "ci": {
+        "ci_high": 0.02123242086790337,
+        "ci_level": 0.95,
+        "ci_low": -0.014152961240798111,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 9,
+        "point": 0.005262673690699178,
+        "seed": 42
+      },
+      "n_targets": 9,
+      "point": 0.005262673690699178,
+      "rung_a": "TO",
+      "rung_b": "TS",
+      "targets": [
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_045",
+        "PS_046",
+        "PS_047",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    },
+    "L2_NS_minus_TS": {
+      "ci": {
+        "ci_high": 0.06961690772719337,
+        "ci_level": 0.95,
+        "ci_low": 0.03859986159842101,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 10,
+        "point": 0.05456560551073464,
+        "seed": 42
+      },
+      "n_targets": 10,
+      "point": 0.05456560551073464,
+      "rung_a": "NS",
+      "rung_b": "TS",
+      "targets": [
+        "PS_002",
+        "PS_003",
+        "PS_035",
+        "PS_039",
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    },
+    "L3_NS_minus_TO": {
+      "ci": {
+        "ci_high": 0.056883848801232706,
+        "ci_level": 0.95,
+        "ci_low": 0.04623007985408139,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 6,
+        "point": 0.05181764881604139,
+        "seed": 42
+      },
+      "n_targets": 6,
+      "point": 0.05181764881604139,
+      "rung_a": "NS",
+      "rung_b": "TO",
+      "targets": [
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    },
+    "L4_POOL_minus_TS": {
+      "ci": {
+        "ci_high": -0.003242708460171668,
+        "ci_level": 0.95,
+        "ci_low": -0.022877610681138336,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.01189768298392027,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.01189768298392027,
+      "rung_a": "POOL",
+      "rung_b": "TS",
+      "targets": [
+        "PS_002",
+        "PS_003",
+        "PS_035",
+        "PS_039",
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_045",
+        "PS_046",
+        "PS_047",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    },
+    "L5_POOL": {
+      "ci": {
+        "ci_high": 0.0016004316303015746,
+        "ci_level": 0.95,
+        "ci_low": -0.015425887478175108,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.006349474512201408,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.006349474512201408,
+      "rung": "POOL"
+    }
+  },
+  "secondary": {
+    "CAL_minus_TS": {
+      "ci": {
+        "ci_high": 0.00048460287247568983,
+        "ci_level": 0.95,
+        "ci_low": -0.020070105725747155,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.009265078289012461,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.009265078289012461,
+      "rung_a": "CAL",
+      "rung_b": "TS",
+      "targets": [
+        "PS_002",
+        "PS_003",
+        "PS_035",
+        "PS_039",
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_045",
+        "PS_046",
+        "PS_047",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    },
+    "L2_primary_control_only": {
+      "ci": {
+        "ci_high": 0.051346878882265364,
+        "ci_level": 0.95,
+        "ci_low": 0.021556024157331304,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 10,
+        "point": 0.037460387294938134,
+        "seed": 42
+      },
+      "n_targets": 10,
+      "point": 0.037460387294938134,
+      "rung_a": "NS_PRIMARY",
+      "rung_b": "TS",
+      "targets": [
+        "PS_002",
+        "PS_003",
+        "PS_035",
+        "PS_039",
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    },
+    "L4_row_pooled": {
+      "ci": {
+        "ci_high": -0.006638681654297355,
+        "ci_level": 0.95,
+        "ci_low": -0.02638514886417707,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.015226120758340586,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.015226120758340586,
+      "rung_a": "POOL_ROW",
+      "rung_b": "TS",
+      "targets": [
+        "PS_002",
+        "PS_003",
+        "PS_035",
+        "PS_039",
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_045",
+        "PS_046",
+        "PS_047",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    },
+    "L5_row_pooled": {
+      "ci": {
+        "ci_high": -0.0018995644657599238,
+        "ci_level": 0.95,
+        "ci_low": -0.01830411460548183,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.009677912286621725,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.009677912286621725,
+      "rung": "POOL_ROW"
+    },
+    "NO_minus_NS": {
+      "ci": {
+        "ci_high": -0.028424356088034456,
+        "ci_level": 0.95,
+        "ci_low": -0.06940166221320637,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 10,
+        "point": -0.049032976794700756,
+        "seed": 42
+      },
+      "n_targets": 10,
+      "point": -0.049032976794700756,
+      "rung_a": "NO",
+      "rung_b": "NS",
+      "targets": [
+        "PS_002",
+        "PS_003",
+        "PS_035",
+        "PS_039",
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    },
+    "NO_minus_TO": {
+      "ci": {
+        "ci_high": -0.009483598368762216,
+        "ci_level": 0.95,
+        "ci_low": -0.023080788491246663,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 9,
+        "point": -0.016718467902289796,
+        "seed": 42
+      },
+      "n_targets": 9,
+      "point": -0.016718467902289796,
+      "rung_a": "NO",
+      "rung_b": "TO",
+      "targets": [
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_045",
+        "PS_046",
+        "PS_047",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    },
+    "levels": {
+      "CAL": {
+        "ci": {
+          "ci_high": 0.0023493190520588207,
+          "ci_level": 0.95,
+          "ci_low": -0.010922864562607291,
+          "excludes_zero": false,
+          "method": "TARGET_CLUSTER_PERCENTILE",
+          "n_boot": 5000,
+          "n_units": 13,
+          "point": -0.0037168698172935985,
+          "seed": 42
+        },
+        "n_targets": 13,
+        "point": -0.0037168698172935985,
+        "rung": "CAL"
+      },
+      "CAL_OFFSET": {
+        "ci": {
+          "ci_high": 0.009751108110149781,
+          "ci_level": 0.95,
+          "ci_low": -0.007372339945881087,
+          "excludes_zero": false,
+          "method": "TARGET_CLUSTER_PERCENTILE",
+          "n_boot": 5000,
+          "n_units": 13,
+          "point": 0.001542971717665474,
+          "seed": 42
+        },
+        "n_targets": 13,
+        "point": 0.001542971717665474,
+        "rung": "CAL_OFFSET"
+      },
+      "NO": {
+        "ci": {
+          "ci_high": 0.010874630846290825,
+          "ci_level": 0.95,
+          "ci_low": -0.007102766413732614,
+          "excludes_zero": false,
+          "method": "TARGET_CLUSTER_PERCENTILE",
+          "n_boot": 5000,
+          "n_units": 13,
+          "point": 0.002635572646506922,
+          "seed": 42
+        },
+        "n_targets": 13,
+        "point": 0.002635572646506922,
+        "rung": "NO"
+      },
+      "NS": {
+        "ci": {
+          "ci_high": 0.07445391687066126,
+          "ci_level": 0.95,
+          "ci_low": 0.03418884643685885,
+          "excludes_zero": true,
+          "method": "TARGET_CLUSTER_PERCENTILE",
+          "n_boot": 5000,
+          "n_units": 10,
+          "point": 0.05489151168569759,
+          "seed": 42
+        },
+        "n_targets": 10,
+        "point": 0.05489151168569759,
+        "rung": "NS"
+      },
+      "NS_PRIMARY": {
+        "ci": {
+          "ci_high": 0.0566409514371958,
+          "ci_level": 0.95,
+          "ci_low": 0.016576497255851388,
+          "excludes_zero": true,
+          "method": "TARGET_CLUSTER_PERCENTILE",
+          "n_boot": 5000,
+          "n_units": 10,
+          "point": 0.0377862934699011,
+          "seed": 42
+        },
+        "n_targets": 10,
+        "point": 0.0377862934699011,
+        "rung": "NS_PRIMARY"
+      },
+      "POOL": {
+        "ci": {
+          "ci_high": 0.0016004316303015746,
+          "ci_level": 0.95,
+          "ci_low": -0.015425887478175108,
+          "excludes_zero": false,
+          "method": "TARGET_CLUSTER_PERCENTILE",
+          "n_boot": 5000,
+          "n_units": 13,
+          "point": -0.006349474512201408,
+          "seed": 42
+        },
+        "n_targets": 13,
+        "point": -0.006349474512201408,
+        "rung": "POOL"
+      },
+      "POOL_ROW": {
+        "ci": {
+          "ci_high": -0.0018995644657599238,
+          "ci_level": 0.95,
+          "ci_low": -0.01830411460548183,
+          "excludes_zero": true,
+          "method": "TARGET_CLUSTER_PERCENTILE",
+          "n_boot": 5000,
+          "n_units": 13,
+          "point": -0.009677912286621725,
+          "seed": 42
+        },
+        "n_targets": 13,
+        "point": -0.009677912286621725,
+        "rung": "POOL_ROW"
+      },
+      "TO": {
+        "ci": {
+          "ci_high": 0.029035757533344767,
+          "ci_level": 0.95,
+          "ci_low": 0.0021568540478762274,
+          "excludes_zero": true,
+          "method": "TARGET_CLUSTER_PERCENTILE",
+          "n_boot": 5000,
+          "n_units": 9,
+          "point": 0.01646209653015896,
+          "seed": 42
+        },
+        "n_targets": 9,
+        "point": 0.01646209653015896,
+        "rung": "TO"
+      },
+      "TS": {
+        "ci": {
+          "ci_high": 0.019340393169041698,
+          "ci_level": 0.95,
+          "ci_low": -0.007867027005685933,
+          "excludes_zero": false,
+          "method": "TARGET_CLUSTER_PERCENTILE",
+          "n_boot": 5000,
+          "n_units": 13,
+          "point": 0.005548208471718861,
+          "seed": 42
+        },
+        "n_targets": 13,
+        "point": 0.005548208471718861,
+        "rung": "TS"
+      }
+    },
+    "ordering_all_rungs": {
+      "means": {
+        "CAL": -0.004256837883771289,
+        "CAL_OFFSET": 7.761116302073608e-05,
+        "NO": 0.0036692603593668043,
+        "NS": 0.0794093009788812,
+        "POOL": -0.0013035657991966865,
+        "TO": 0.02759165216283981,
+        "TS": 0.0053211928620704
+      },
+      "targets": [
+        "PS_042",
+        "PS_043",
+        "PS_044",
+        "PS_048",
+        "PS_049",
+        "PS_050"
+      ]
+    }
+  },
+  "spec": "docs/method_amendments/DONOR_LADDER_FROZEN_SPEC.md",
+  "targets": [
+    "PS_002",
+    "PS_003",
+    "PS_035",
+    "PS_039",
+    "PS_042",
+    "PS_043",
+    "PS_044",
+    "PS_045",
+    "PS_046",
+    "PS_047",
+    "PS_048",
+    "PS_049",
+    "PS_050"
+  ],
+  "validations": {
+    "V1_local_full_mae": {
+      "max_abs": 1.1123366117082867e-11,
+      "passed": true
+    },
+    "V2_TS_matches_stage34": {
+      "max_abs": 0.0,
+      "passed": true
+    },
+    "V3_control_refit_reproduces_R8": {
+      "max_abs": 5.900099853128893e-12,
+      "n_cells": 70,
+      "passed": true
+    },
+    "V4_pool_reproduces_P8": {
+      "max_abs": 7.222000775186643e-14,
+      "n_directions": 35,
+      "passed": true
+    },
+    "V5_no_self_donor_no_leakage": {
+      "n_self": 0,
+      "passed": true
+    }
+  },
+  "verdicts": {
+    "L1_TO_minus_TS": "not_distinguishable",
+    "L2_NS_minus_TS": "positive",
+    "L3_NS_minus_TO": "positive",
+    "L4_POOL_minus_TS": "negative",
+    "L5_POOL": "not_distinguishable"
+  }
+}

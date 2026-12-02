@@ -1,0 +1,242 @@
+{
+  "interpretation": {
+    "M1": "no_fleet_level_change_detected",
+    "M2": "no_fleet_level_change_detected"
+  },
+  "levels": {
+    "far_local_q99": {
+      "ci": {
+        "ci_high": 0.010325868457322807,
+        "ci_level": 0.95,
+        "ci_low": 0.005376166380931376,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.007806523931890649,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.007806523931890649
+    },
+    "far_transfer_q99": {
+      "ci": {
+        "ci_high": 0.0129034411315378,
+        "ci_level": 0.95,
+        "ci_low": 0.006511865323511058,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.009544414165396163,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.009544414165396163
+    },
+    "tpr5_local_q99": {
+      "ci": {
+        "ci_high": 0.011641072376574536,
+        "ci_level": 0.95,
+        "ci_low": 0.006839315186576966,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.009280784287078354,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.009280784287078354
+    },
+    "tpr5_transfer_q99": {
+      "ci": {
+        "ci_high": 0.014063963666356266,
+        "ci_level": 0.95,
+        "ci_low": 0.0075992306462618,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.01073195058680997,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.01073195058680997
+    }
+  },
+  "primary": {
+    "M1_dfar_q99": {
+      "ci": {
+        "ci_high": 0.004809782432054336,
+        "ci_level": 0.95,
+        "ci_low": -0.0010783936159464971,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.0017378902335055144,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.0017378902335055146
+    },
+    "M2_dtpr5_q99": {
+      "ci": {
+        "ci_high": 0.0041734480399082535,
+        "ci_level": 0.95,
+        "ci_low": -0.0011179628486815145,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.0014511662997316144,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.0014511662997316144
+    }
+  },
+  "secondary": {
+    "S1_dtpr10_q99": {
+      "ci": {
+        "ci_high": 0.004895414150982406,
+        "ci_level": 0.95,
+        "ci_low": -0.0016311402046527525,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.0014469742597305855,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.0014469742597305855
+    },
+    "S1_dtpr3_q99": {
+      "ci": {
+        "ci_high": 0.0038221933198990523,
+        "ci_level": 0.95,
+        "ci_low": -0.001537315133917752,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.0010609503345419958,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.0010609503345419956
+    },
+    "S2_dfar_q95": {
+      "ci": {
+        "ci_high": 0.0307190666457367,
+        "ci_level": 0.95,
+        "ci_low": -0.006779232730780064,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.010224650133004182,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.010224650133004182
+    },
+    "S2_dtpr5_q95": {
+      "ci": {
+        "ci_high": 0.050079902896508,
+        "ci_level": 0.95,
+        "ci_low": -0.012845140691231776,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.014907566906778486,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.014907566906778486
+    },
+    "S3_disagreement_q99": {
+      "ci": {
+        "ci_high": 0.006799691397393282,
+        "ci_level": 0.95,
+        "ci_low": 0.002582969432651841,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.004586492811055548,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.004586492811055548
+    },
+    "S4_dfar_targetcal_q99": {
+      "ci": {
+        "ci_high": 0.0013348804779311021,
+        "ci_level": 0.95,
+        "ci_low": -0.0008103103645450961,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.0002543774294573188,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": 0.0002543774294573188
+    },
+    "S4_dtpr5_targetcal_q99": {
+      "ci": {
+        "ci_high": 0.00085774963951943,
+        "ci_level": 0.95,
+        "ci_low": -0.001393014090131113,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.0002555547555017147,
+        "seed": 42
+      },
+      "n_directions": 35,
+      "n_targets": 13,
+      "point": -0.00025555475550171475
+    },
+    "S5_n_dfar_q99_gt_0p05": 0,
+    "S5_n_dtpr5_q99_lt_minus_0p05": 0
+  },
+  "spec": "docs/method_amendments/OTG_MONITORING_FROZEN_SPEC.md",
+  "validations": {
+    "V1_otg_reconstruction": {
+      "max_abs": 7.732703366514215e-14,
+      "passed": true
+    },
+    "V2_threshold_rows_validation_only": {
+      "n_bad": 0,
+      "passed": true
+    },
+    "V3_zero_derate_tpr_equals_far": {
+      "max_abs": 0.0,
+      "passed": true
+    },
+    "V4_counts_and_ranges": {
+      "n_directions": 35,
+      "n_targets": 13,
+      "passed": true
+    }
+  }
+}

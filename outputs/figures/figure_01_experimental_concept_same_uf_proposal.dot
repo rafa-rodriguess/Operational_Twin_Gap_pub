@@ -1,0 +1,141 @@
+// PROPOSAL ONLY — do not promote to paper/ before author approval.
+// Reconstruction of the previous Figure 1 with one substantive revision:
+// operational twins must also belong to the same Brazilian state (UF).
+//
+// Traceability:
+// - Twin eligibility: complete nominal technical-key match + same UF.
+// - Common support: source TRAIN, CS4 (k=5, q=0.95).
+// - Directional OTG: transferred MAE minus local target MAE,
+//   evaluated on identical supported target TEST rows.
+// - Gself: qualitative within-asset reference, never a threshold.
+
+digraph ExperimentalConcept {
+  graph [
+    rankdir=TB,
+    bgcolor="white",
+    pad=0.03,
+    nodesep=0.18,
+    ranksep=0.32,
+    splines=polyline,
+    outputorder=edgesfirst,
+    fontname="Times-Roman",
+    fontsize=7,
+    fontcolor="#686868",
+    labelloc=b,
+    label="Independently fit; no adaptation / recalibration / fine-tuning.\nGself(j) is interpretive only — not in the OTG subtraction and not a threshold."
+  ];
+
+  node [
+    shape=box,
+    style="rounded,filled",
+    fontname="Times-Roman",
+    fontsize=8.5,
+    fontcolor="#202020",
+    penwidth=1.25,
+    margin="0.08,0.06"
+  ];
+
+  edge [
+    color="#343434",
+    penwidth=1.15,
+    arrowsize=0.60
+  ];
+
+  metadata [
+    label="Nominal metadata and Brazilian state (UF)",
+    color="#0072B2",
+    fillcolor="#E7F1F7",
+    width=2.25,
+    height=0.52
+  ];
+
+  pair [
+    label="Exact nominal-twin pair (i, j)\nwithin the same UF",
+    color="#0072B2",
+    fillcolor="#E7F1F7",
+    width=2.25,
+    height=0.56
+  ];
+
+  source [
+    label="Source surrogate\nf(i), independent",
+    color="#0072B2",
+    fillcolor="#E7F1F7",
+    width=1.38,
+    height=0.54
+  ];
+
+  local [
+    label="Local target\nsurrogate f(j)",
+    color="#606060",
+    fillcolor="#F2F2F2",
+    width=1.38,
+    height=0.54
+  ];
+
+  support [
+    label="Source-defined common\nenvironmental support",
+    color="#009C9C",
+    fillcolor="#E5F5F5",
+    width=2.10,
+    height=0.54
+  ];
+
+  rows [
+    label="Same supported target rows\nD(target | source, test)",
+    color="#009C9C",
+    fillcolor="#E5F5F5",
+    width=2.25,
+    height=0.54
+  ];
+
+  transferred [
+    label="Transferred error\nE(source → target)",
+    color="#0072B2",
+    fillcolor="#E7F1F7",
+    width=1.42,
+    height=0.54
+  ];
+
+  local_error [
+    label="Local same-row error\nE(target → target | source support)",
+    color="#606060",
+    fillcolor="#F2F2F2",
+    width=1.74,
+    height=0.54
+  ];
+
+  otg [
+    label="OTG(source → target) = transferred error − local same-row error",
+    color="#0072B2",
+    fillcolor="white",
+    width=3.18,
+    height=0.54
+  ];
+
+  gself [
+    label="Gself(target): within-asset reference\n(interpretive; not a threshold)",
+    color="#7A7A7A",
+    fillcolor="#F2F2F2",
+    width=2.25,
+    height=0.54
+  ];
+
+  metadata -> pair;
+  pair -> source;
+  pair -> local;
+  source -> support;
+  support -> rows;
+  local -> rows;
+  rows -> transferred;
+  rows -> local_error;
+  transferred -> otg;
+  local_error -> otg;
+  otg -> gself [
+    style=dashed,
+    color="#808080"
+  ];
+
+  { rank=same; source; local; }
+  { rank=same; transferred; local_error; }
+}

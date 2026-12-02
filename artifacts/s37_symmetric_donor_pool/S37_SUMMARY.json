@@ -1,0 +1,165 @@
+{
+  "donors": [
+    "PS_001",
+    "PS_005",
+    "PS_007",
+    "PS_008",
+    "PS_009",
+    "PS_010",
+    "PS_011",
+    "PS_012",
+    "PS_013",
+    "PS_036",
+    "PS_037",
+    "PS_038"
+  ],
+  "levels": {
+    "NO_prime": {
+      "ci_high": 0.034837742594036845,
+      "ci_level": 0.95,
+      "ci_low": 0.014885880339040418,
+      "excludes_zero": true,
+      "method": "TARGET_CLUSTER_PERCENTILE",
+      "n_boot": 5000,
+      "n_units": 13,
+      "point": 0.026043824108614652,
+      "seed": 42
+    },
+    "NS": {
+      "ci_high": 0.07445391687066126,
+      "ci_level": 0.95,
+      "ci_low": 0.03418884643685885,
+      "excludes_zero": true,
+      "method": "TARGET_CLUSTER_PERCENTILE",
+      "n_boot": 5000,
+      "n_units": 10,
+      "point": 0.05489151168569759,
+      "seed": 42
+    }
+  },
+  "per_target": {
+    "PS_002": {
+      "NO_prime": 0.023872139894621086,
+      "NS": 0.0314053313592589
+    },
+    "PS_003": {
+      "NO_prime": 0.026805840249833873,
+      "NS": 0.03563079459447779
+    },
+    "PS_035": {
+      "NO_prime": 0.028392921127769855,
+      "NS": 0.0081652340425229
+    },
+    "PS_039": {
+      "NO_prime": 0.022674288436680505,
+      "NS": -0.002742049012570847
+    },
+    "PS_042": {
+      "NO_prime": 0.017771028492523072,
+      "NS": 0.06901590649843523
+    },
+    "PS_043": {
+      "NO_prime": 0.010725960510402841,
+      "NS": 0.05518959341164863
+    },
+    "PS_044": {
+      "NO_prime": 0.03780014051878883,
+      "NS": 0.08531981937752069
+    },
+    "PS_045": {
+      "NO_prime": 0.044647861949352934
+    },
+    "PS_046": {
+      "NO_prime": 0.02197169177893288
+    },
+    "PS_047": {
+      "NO_prime": -0.025534200100244583
+    },
+    "PS_048": {
+      "NO_prime": 0.04980955849821036,
+      "NS": 0.08918969156514739
+    },
+    "PS_049": {
+      "NO_prime": 0.041950579346808424,
+      "NS": 0.08644174105200077
+    },
+    "PS_050": {
+      "NO_prime": 0.03768190270831043,
+      "NS": 0.0912990539685345
+    }
+  },
+  "primary": {
+    "P1_NS_minus_NOprime": {
+      "ci_high": 0.04166458305635015,
+      "ci_level": 0.95,
+      "ci_low": 0.007202583921943039,
+      "excludes_zero": true,
+      "method": "TARGET_CLUSTER_PERCENTILE",
+      "n_boot": 5000,
+      "n_targets": 10,
+      "n_units": 10,
+      "point": 0.025143075707302665,
+      "seed": 42
+    },
+    "P2_n_donors": 12,
+    "P2_spearman_donor_consistency": 0.9160839160839163,
+    "P3_go_controls": {
+      "PS_005": {
+        "mean_otg_other_uf": 0.03070096799869037,
+        "rank_worst_first": 4
+      },
+      "PS_012": {
+        "mean_otg_other_uf": 0.05612581320927812,
+        "rank_worst_first": 2
+      }
+    }
+  },
+  "secondary": {
+    "P4_flagged_plants": [],
+    "P4_fleet_median_y_near_stc": 0.975185604433271
+  },
+  "spec": "docs/method_amendments/SYMMETRIC_DONOR_POOL_FROZEN_SPEC.md",
+  "targets": [
+    "PS_002",
+    "PS_003",
+    "PS_035",
+    "PS_039",
+    "PS_042",
+    "PS_043",
+    "PS_044",
+    "PS_045",
+    "PS_046",
+    "PS_047",
+    "PS_048",
+    "PS_049",
+    "PS_050"
+  ],
+  "validations": {
+    "V1_control_refit_reproduces_R8": {
+      "max_abs": 5.900099853128893e-12,
+      "n_cells": 70,
+      "passed": true
+    },
+    "V2_local_full_mae": {
+      "max_abs": 1.1123366117082867e-11,
+      "passed": true
+    },
+    "V3_matches_stage36": {
+      "max_abs": 0.0,
+      "n_pairs": 32,
+      "passed": true
+    },
+    "V4_no_target_or_twin_donor": {
+      "n_bad": 0,
+      "passed": true
+    }
+  },
+  "verdicts": {
+    "P1": "same_uf_non_twins_worse_with_same_pool",
+    "P2": "largely_donor_specific",
+    "P4_go_controls_flagged": {
+      "PS_005": false,
+      "PS_012": false
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "interpretation": "typical_asymmetry_not_distinguishable_from_within_plant_noise",
+  "interpretation_rule_note": "'clearly above' operationalized as k above expectation in both schemes with binomial upper tail < 0.05 in both",
+  "primary": {
+    "chrono": {
+      "binomial_upper_tail": 0.17095253550359918,
+      "expected_under_null": 0.75,
+      "k_exceeding": 2,
+      "n_pairs": 15,
+      "n_placebo_plants": 13,
+      "pairs_exceeding": [
+        "PS_045/PS_047",
+        "PS_046/PS_047"
+      ],
+      "placebo_max": 0.07306955314605447,
+      "placebo_p95": 0.053823149319548735
+    },
+    "interleaved": {
+      "binomial_upper_tail": 0.17095253550359918,
+      "expected_under_null": 0.75,
+      "k_exceeding": 2,
+      "n_pairs": 15,
+      "n_placebo_plants": 13,
+      "pairs_exceeding": [
+        "PS_045/PS_047",
+        "PS_046/PS_047"
+      ],
+      "placebo_max": 0.06730317350161118,
+      "placebo_p95": 0.05865007021234227
+    }
+  },
+  "secondary": {
+    "S2_median_asym_half": 0.022191227478820373,
+    "chrono": {
+      "S1_k_exceeding_full_train": 2,
+      "S2_placebo_median": 0.010538002950201103
+    },
+    "interleaved": {
+      "S1_k_exceeding_full_train": 2,
+      "S2_placebo_median": 0.0062354996200698065
+    }
+  },
+  "spec": "docs/method_amendments/RQ2_NULL_FROZEN_SPEC.md",
+  "validations": {
+    "V1_g_ab_reconstruction": {
+      "max_abs": 2.7755575615628914e-17,
+      "passed": true
+    },
+    "V2_b_support_train_only": {
+      "n_bad": 0,
+      "passed": true
+    },
+    "V3_half_model_hashes": {
+      "n_bad": 0,
+      "n_checked": 52,
+      "passed": true
+    }
+  }
+}

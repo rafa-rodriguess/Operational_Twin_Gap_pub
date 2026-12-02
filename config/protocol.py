@@ -109,6 +109,11 @@ MATCH_REUSE = "ALLOWED_AND_RECORDED"
 MATCH_CALIPER = None
 RQ3_SAME_STATE = True
 RQ3_CROSS_STATE_FALLBACK = False
+# Operational solar twins share TWIN_KEY and STATE_FIELD. The historical group
+# hash stays technical-only so prior artifacts remain addressable; stage 31
+# restricts the primary estimand to within-state pairs.
+OPERATIONAL_TWIN_REQUIRES_SAME_STATE = True
+OPERATIONAL_TWIN_REVISION = "same_state_datasheet_v1"
 RQ3_POPULATION = "targets_with_unique_same_state_control"
 SUPPORT_ALIGNMENT = "B_PAIRWISE_INTERSECTION"
 CONTRAST_ORIENTATION = "CONTROL_MINUS_TWIN"
