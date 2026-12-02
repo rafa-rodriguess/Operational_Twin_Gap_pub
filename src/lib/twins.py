@@ -230,8 +230,8 @@ def run(ctx: StageContext) -> StageResult:
         },
         "brazil_federative_unit": {
             "field": "brazil_federative_unit",
-            "reason": "state is contextual only; must not create, split, merge, or rank twin groups",
-            "evidence": "P02B contract; Readme location restricted to federative unit",
+            "reason": "state is not in the technical hash; stage 31 splits operational twins by federative unit",
+            "evidence": "P02B contract; Readme location restricted to federative unit; OPERATIONAL_TWIN_REQUIRES_SAME_STATE",
         },
     }
     audit_rows: list[dict[str, Any]] = []

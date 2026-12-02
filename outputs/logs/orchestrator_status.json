@@ -3429,29 +3429,663 @@
           "sha256": "7cc900314a96ee9f22674d84aaf455c9430b02b846a153aafe7a5a20e1a205bc"
         }
       ]
+    },
+    {
+      "run_id": "b432e4bd87f6429ab8e9c745da6f004f",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T22:02:45+00:00",
+      "finished_at_utc": "2026-09-23T22:03:13+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "c8e6030c66d11c127d9bb728fbbf553acbf57c718ea81249e0debf4699698465",
+      "post_sot_sha256": "66e7f15c2c4c31406a8608dc1719d8d8038def8ed70e334c296d5d231eb3214e",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "a7c30082b8b6af736197f85d049e435a38a134869ff3b6a630fecff4e247b3dd"
+        }
+      ]
+    },
+    {
+      "run_id": "4edbb26cc3ba4cb2af7b4288ddc9fb77",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T22:03:51+00:00",
+      "finished_at_utc": "2026-09-23T22:03:53+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "66e7f15c2c4c31406a8608dc1719d8d8038def8ed70e334c296d5d231eb3214e",
+      "post_sot_sha256": "0e04e4994e8f364d289f90d8fa7a979c4a81809ca922b13bb1b3b644108b7bf8",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "14d467bd5fe6a12bd5b319035d6b7ad9f50d142521f9918e0260c588865e08f7"
+        }
+      ]
+    },
+    {
+      "run_id": "63fa8f3859c44a8fa0e3033d9fab2f20",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T22:27:23+00:00",
+      "finished_at_utc": "2026-09-23T22:27:27+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "0e04e4994e8f364d289f90d8fa7a979c4a81809ca922b13bb1b3b644108b7bf8",
+      "post_sot_sha256": "1652e1e1a460e3d0cb7ecfe12b53c6690e456288045618f846ea495c1edaece2",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "23587c4c1b6780af9e00ccc04f2af25ff6a2c1c57a9afae7b2513a4e526b9145"
+        }
+      ]
+    },
+    {
+      "run_id": "750680b37d1b49d5a6aab65ef3a95817",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T22:54:25+00:00",
+      "finished_at_utc": "2026-09-23T22:54:29+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "1652e1e1a460e3d0cb7ecfe12b53c6690e456288045618f846ea495c1edaece2",
+      "post_sot_sha256": "7d3c1aba0b279e2ff475defaab0bf5733d3b7e46742908b5f4466b4545524f84",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "b3d00f62493db5546f4bb13c1d98228e440a71aef96731f5e33113d792b21113"
+        },
+        {
+          "path": "paper/figure_01_same_state_results.pdf",
+          "sha256": "33955f115ad9e60ddc8b853565065b206dd5e7eafca23f86f0aa2a849756c351"
+        }
+      ]
+    },
+    {
+      "run_id": "36a61526346740419076eee551ddee94",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T22:57:04+00:00",
+      "finished_at_utc": "2026-09-23T22:57:06+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "7d3c1aba0b279e2ff475defaab0bf5733d3b7e46742908b5f4466b4545524f84",
+      "post_sot_sha256": "63d9f46be427408eb2427d839eb97f06deda33936ade8a829295fb765c8c233e",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "00457f698be37899038d3db830213c750b0ceb87b741fbea3bdc23f866ab0ca6"
+        },
+        {
+          "path": "paper/figure_01_same_state_results.pdf",
+          "sha256": "66c88c2955046610f5951594413783089e8e79818767c31422335d8781297a3a"
+        }
+      ]
+    },
+    {
+      "run_id": "23d4cb70ac034eeab775a3d64d08c7f8",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T23:06:53+00:00",
+      "finished_at_utc": "2026-09-23T23:07:01+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "63d9f46be427408eb2427d839eb97f06deda33936ade8a829295fb765c8c233e",
+      "post_sot_sha256": "c651b1c60b417851ee43b3f6f5b08f1999ffdb689e15dd686b12827bc68b8061",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "9104421bc6a93d019a5518638e2c8bf1060c1d2e7f653e11779de22af657a23c"
+        },
+        {
+          "path": "paper/figure_01_relative_otg.pdf",
+          "sha256": "0a2b723c79d919ff951cf60288928d10a36bce8a383e6fe9f83331988dcc05ed"
+        },
+        {
+          "path": "paper/figure_02_otg_gself_strip.pdf",
+          "sha256": "3d8b82bc0813e4489dce0e13b631def58b116db56e0cd31c1a0d8f401fc8107d"
+        },
+        {
+          "path": "paper/figure_03_rq3.pdf",
+          "sha256": "b6bde10a000f4004a37ada5dc003a733570e487fe2b915041de17c6851f47df2"
+        }
+      ]
+    },
+    {
+      "run_id": "9b7a08bc225c489ca92542ac15b04abf",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T23:07:27+00:00",
+      "finished_at_utc": "2026-09-23T23:07:33+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "c651b1c60b417851ee43b3f6f5b08f1999ffdb689e15dd686b12827bc68b8061",
+      "post_sot_sha256": "914251a24e9f5eb2d0c10f47e311bc76141dc62251a23bf27f649fdf99de9769",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "9104421bc6a93d019a5518638e2c8bf1060c1d2e7f653e11779de22af657a23c"
+        },
+        {
+          "path": "paper/figure_01_relative_otg.pdf",
+          "sha256": "e9c1245c0dab2e10b4a5093b5028f28fdbaa21dd662263c9f3994906ec9790f0"
+        },
+        {
+          "path": "paper/figure_02_otg_gself_strip.pdf",
+          "sha256": "c9a9f24810dafa596d57a407766d1f2611bea36cd8f8c255cb475e5607b36e34"
+        },
+        {
+          "path": "paper/figure_03_rq3.pdf",
+          "sha256": "47624c1b75c57680c16a35732770237ccea8cf8e6e1ce7faf794ed20099ecf4f"
+        }
+      ]
+    },
+    {
+      "run_id": "06089284a2ea4d8485ab0a4c248efba5",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T23:12:22+00:00",
+      "finished_at_utc": "2026-09-23T23:12:28+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "914251a24e9f5eb2d0c10f47e311bc76141dc62251a23bf27f649fdf99de9769",
+      "post_sot_sha256": "f7cfb73c9971257f70b1afeadaa4cc58125c5aca47759c2d97c2855101db2382",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "9104421bc6a93d019a5518638e2c8bf1060c1d2e7f653e11779de22af657a23c"
+        },
+        {
+          "path": "paper/figure_01_relative_otg.pdf",
+          "sha256": "295fe96512d6b3306e6c9e01240847dee13db69a761aceb727ce45c33f275bda"
+        },
+        {
+          "path": "paper/figure_02_otg_gself_strip.pdf",
+          "sha256": "3550613ac3579fd8b413fe5209bde71e7e76e4ddd7f01d23ed1e35610248c6f7"
+        },
+        {
+          "path": "paper/figure_03_rq3.pdf",
+          "sha256": "b568ed7b6ea5531a5c3bb20d39637e08c7f4dec164460de5114c9f83fd241a6c"
+        }
+      ]
+    },
+    {
+      "run_id": "466abf93a2e24527af78a7be057d1de2",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T23:18:59+00:00",
+      "finished_at_utc": "2026-09-23T23:19:07+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "f7cfb73c9971257f70b1afeadaa4cc58125c5aca47759c2d97c2855101db2382",
+      "post_sot_sha256": "37059a05f3378c3ed4954aaa9e137126e93e68be205cfff594cc7ff506447910",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "9104421bc6a93d019a5518638e2c8bf1060c1d2e7f653e11779de22af657a23c"
+        },
+        {
+          "path": "paper/figure_01_relative_otg.pdf",
+          "sha256": "0795e56b1045e385af411c68c56521e69932db0d500c19b83f05ad6fca8a5843"
+        },
+        {
+          "path": "paper/figure_02_otg_gself_strip.pdf",
+          "sha256": "33dac2ac7183382db69d809cb72f4a263bec79ff919004e1038f012139107c7e"
+        },
+        {
+          "path": "paper/figure_03_rq3.pdf",
+          "sha256": "df1717fca91fa4d94a9a7f3df7179f9dfcc5bbaff941b033c6ba8625356097f2"
+        }
+      ]
+    },
+    {
+      "run_id": "396f7551537b4f05900fa692585d52be",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T23:19:52+00:00",
+      "finished_at_utc": "2026-09-23T23:19:58+00:00",
+      "status": "FAILED_RUNTIME",
+      "error": "NameError: name 'state_order' is not defined",
+      "pre_sot_sha256": "37059a05f3378c3ed4954aaa9e137126e93e68be205cfff594cc7ff506447910",
+      "post_sot_sha256": null,
+      "artifact_paths": []
+    },
+    {
+      "run_id": "b66f0693cadb40f9a202b33becafdb35",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T23:20:28+00:00",
+      "finished_at_utc": "2026-09-23T23:20:34+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "37059a05f3378c3ed4954aaa9e137126e93e68be205cfff594cc7ff506447910",
+      "post_sot_sha256": "fa8d97e896562993bc8771b6ed578ec47cd656a64eb166dd8f94d44d78412fcc",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "9104421bc6a93d019a5518638e2c8bf1060c1d2e7f653e11779de22af657a23c"
+        },
+        {
+          "path": "paper/figure_01_relative_otg.pdf",
+          "sha256": "f03f2e0da065aa33afe12f9d379ac4a482b6d20f071ce2de38c874c5dcc8db73"
+        },
+        {
+          "path": "paper/figure_02_otg_gself_strip.pdf",
+          "sha256": "33ce901f17ba1dd2554c281f2b5d74696a84a03cea797135e1dadc4e25bc683c"
+        },
+        {
+          "path": "paper/figure_03_rq3.pdf",
+          "sha256": "3c8efc11945bab200c18e1c7e5dbf5dde8691debcfbd8de468804a5ac6f77d73"
+        }
+      ]
+    },
+    {
+      "run_id": "25799e1df01846d099e3c4bfa0428737",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T23:31:56+00:00",
+      "finished_at_utc": "2026-09-23T23:32:03+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "fa8d97e896562993bc8771b6ed578ec47cd656a64eb166dd8f94d44d78412fcc",
+      "post_sot_sha256": "36ddd15f706d9f9347424094693619b3b8f7c95cf5dcc67a4f2f71f035287151",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "9104421bc6a93d019a5518638e2c8bf1060c1d2e7f653e11779de22af657a23c"
+        },
+        {
+          "path": "paper/figure_01_relative_otg.pdf",
+          "sha256": "dc19bac952d2ac72f653b321f4c2ad869b47a3b2e08b40f31299fa719a3c2717"
+        },
+        {
+          "path": "paper/figure_02_otg_gself_strip.pdf",
+          "sha256": "b321c9a0a648eb20bf2af6fd74d30dcd3cb227dfde4b1480b315f579207457c0"
+        },
+        {
+          "path": "paper/figure_03_rq3.pdf",
+          "sha256": "adc5cc1e5e7ea6e89062a64be5c857c4f2a76661caa73cd1c6f20ee6c15223e4"
+        }
+      ]
+    },
+    {
+      "run_id": "2204b8aba0c34fbfbddf77c9ede8cc14",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T23:36:32+00:00",
+      "finished_at_utc": "2026-09-23T23:36:38+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "36ddd15f706d9f9347424094693619b3b8f7c95cf5dcc67a4f2f71f035287151",
+      "post_sot_sha256": "099e1384392e75fe9399a54f1d22ee3e70080e08da6f7c30aacb6ed5a7a55004",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "9104421bc6a93d019a5518638e2c8bf1060c1d2e7f653e11779de22af657a23c"
+        },
+        {
+          "path": "paper/figure_01_relative_otg.pdf",
+          "sha256": "dc0ed860ae3629889adf124dcda615fd9c7b109575a16420d63f7346ab1e5f7f"
+        },
+        {
+          "path": "paper/figure_02_otg_gself_strip.pdf",
+          "sha256": "0e04f9d58240f1b8fdbc755937237284d813a950430e034a08c47d30726d300d"
+        },
+        {
+          "path": "paper/figure_03_rq3.pdf",
+          "sha256": "7ca79e7a052467ea12802f67e4d048548116dd653b2dc68c56d1c2115190fb04"
+        }
+      ]
+    },
+    {
+      "run_id": "86ce0ba4734746c79eff882016db6d06",
+      "stage_id": "31",
+      "started_at_utc": "2026-09-23T23:37:18+00:00",
+      "finished_at_utc": "2026-09-23T23:37:24+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "099e1384392e75fe9399a54f1d22ee3e70080e08da6f7c30aacb6ed5a7a55004",
+      "post_sot_sha256": "22ff8db476154ed5fa8081021e2c343d66baaa46fa166937a6a9681d6aecd08c",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s31_same_state_twins/S31_ASYMMETRY_SAME_STATE.csv",
+          "sha256": "50191c6cd77f0fac77e293412a9470910f90d19279871374a94ff1e3c4ca9775"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_DIRECTIONAL_SAME_STATE.csv",
+          "sha256": "2b4a9719bfeff903112fc1fa5f4c93a6b5a01b0ceea84a04c716a196a13b2986"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_RQ3_TARGETS.csv",
+          "sha256": "cf2c3f1419600f4e094c389b436940d0cdeb66a3a6189da05c9d55365d00f99b"
+        },
+        {
+          "path": "artifacts/s31_same_state_twins/S31_SUMMARY.json",
+          "sha256": "9104421bc6a93d019a5518638e2c8bf1060c1d2e7f653e11779de22af657a23c"
+        },
+        {
+          "path": "paper/figure_01_relative_otg.pdf",
+          "sha256": "4f932d3655082729bcd467cf37b4e788c89bc3be02bc8117a45badd696b64091"
+        },
+        {
+          "path": "paper/figure_02_otg_gself_strip.pdf",
+          "sha256": "ea3c78ff60a9645a86f3813c58d143c8080775d4746ca260b2b32f0269ab55b0"
+        },
+        {
+          "path": "paper/figure_03_rq3.pdf",
+          "sha256": "309ec7a4c8ba83ea75c358dab6a29f27db901f4957af92f2b51a3a703a0ca7b7"
+        }
+      ]
+    },
+    {
+      "run_id": "052b2ba0dc394bad96e36f2825211c52",
+      "stage_id": "32",
+      "started_at_utc": "2026-12-02T09:11:44+00:00",
+      "finished_at_utc": "2026-12-02T09:11:47+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "22ff8db476154ed5fa8081021e2c343d66baaa46fa166937a6a9681d6aecd08c",
+      "post_sot_sha256": "389642d73840b2306c13ef0952799510da9f6c92fbf7743c52d23cb5e4460b66",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s32_same_state_strengthening/S32_RQ3_SAME_STATE_CELLS.csv",
+          "sha256": "0ed3f346059d0eb74e61a516c83befcf449f03999ac049468f0c26f4d9d00712"
+        },
+        {
+          "path": "artifacts/s32_same_state_strengthening/S32_RQ3_SAME_STATE_LOCO.csv",
+          "sha256": "e0700eea30ae80b91f3afdd6d6ddc2b82f452eb51888434eb10ed07a05724db3"
+        },
+        {
+          "path": "artifacts/s32_same_state_strengthening/S32_SUMMARY.json",
+          "sha256": "64a3f18dee23bba79cd02a21d9716a1f43873bee27abfe8e8791b186ce717b16"
+        }
+      ]
+    },
+    {
+      "run_id": "62b54dfa2da042d0a71163ed835d6371",
+      "stage_id": "33",
+      "started_at_utc": "2026-12-02T09:39:36+00:00",
+      "finished_at_utc": "2026-12-02T09:39:40+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "389642d73840b2306c13ef0952799510da9f6c92fbf7743c52d23cb5e4460b66",
+      "post_sot_sha256": "81585a8e962ef12274affd8fda58efb66a95df3874bdcdaaa823948c3f7b3bbf",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s33_otg_monitoring/S33_DIRECTIONAL.csv",
+          "sha256": "c2d355ec59393bb55d4d811f33cacc88aaa023662e46adde75e26040f66040e6"
+        },
+        {
+          "path": "artifacts/s33_otg_monitoring/S33_SUMMARY.json",
+          "sha256": "943385007daa40c4fa33a8a46cbe1a7d1e9cb1218259db763674e59c7c411188"
+        }
+      ]
+    },
+    {
+      "run_id": "32ded271f4e143fc8476ffb8e85308b5",
+      "stage_id": "34",
+      "started_at_utc": "2026-12-02T09:40:35+00:00",
+      "finished_at_utc": "2026-12-02T09:40:36+00:00",
+      "status": "STOP",
+      "error": "stage 34 failed: unexpected direction counts 35/35",
+      "pre_sot_sha256": "81585a8e962ef12274affd8fda58efb66a95df3874bdcdaaa823948c3f7b3bbf",
+      "post_sot_sha256": "053bb143168db9dffbbe3ac019249b13ecf5dd6ce5273ba9a506cf4a7b85b75e",
+      "artifact_paths": []
+    },
+    {
+      "run_id": "e6a6d7a347fd40799a3618be573479bd",
+      "stage_id": "34",
+      "started_at_utc": "2026-12-02T09:40:49+00:00",
+      "finished_at_utc": "2026-12-02T09:40:54+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "053bb143168db9dffbbe3ac019249b13ecf5dd6ce5273ba9a506cf4a7b85b75e",
+      "post_sot_sha256": "6a5f000d9849cca2c2c7dc0e162de0c4f7bd61d308e73dc999de58f481efa778",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s34_otg_full_row/S34_DIRECTIONAL.csv",
+          "sha256": "920c3ba2afd71df2ec815175532e5efdceeaa00786be52be76935db577df3e7a"
+        },
+        {
+          "path": "artifacts/s34_otg_full_row/S34_PAIRS.csv",
+          "sha256": "a4aec0f4af47e391902505246042c5827991b4e94fccdc55bcd189de1626b99f"
+        },
+        {
+          "path": "artifacts/s34_otg_full_row/S34_SUMMARY.json",
+          "sha256": "f61564463fa6e5302d2cb0ead3bb42eb97c3660c172de0c4863b5ccb1b6e6c8b"
+        }
+      ]
+    },
+    {
+      "run_id": "73edc49df8a3408497cd514af0cad611",
+      "stage_id": "35",
+      "started_at_utc": "2026-12-02T09:42:53+00:00",
+      "finished_at_utc": "2026-12-02T09:43:37+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "6a5f000d9849cca2c2c7dc0e162de0c4f7bd61d308e73dc999de58f481efa778",
+      "post_sot_sha256": "37d3bd13a019cab949adc74e852462e54bdeaede16e50b7812cc4656c22734c0",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s35_rq2_null/S35_PAIRS.csv",
+          "sha256": "66986549b4feb07e2bdf864eb228bedccf315e815e0578c98a0b0de024305f4c"
+        },
+        {
+          "path": "artifacts/s35_rq2_null/S35_PLACEBO_ASYMMETRY.csv",
+          "sha256": "846ba6b7f2aaa0cc90c63ff3e51a20700fb7a5d17f79da071c7649cc0cf72d1c"
+        },
+        {
+          "path": "artifacts/s35_rq2_null/S35_SUMMARY.json",
+          "sha256": "340ab65df1ec4b22389f45229e1ec99348f3f05433e4e5ddd7225b48b86d59a7"
+        }
+      ]
+    },
+    {
+      "run_id": "0b20078bc3024d58aaed1bb9f02e2992",
+      "stage_id": "36",
+      "started_at_utc": "2026-12-02T10:04:00+00:00",
+      "finished_at_utc": "2026-12-02T10:04:24+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "37d3bd13a019cab949adc74e852462e54bdeaede16e50b7812cc4656c22734c0",
+      "post_sot_sha256": "39ff1629de0142ec5e702dba2be054b062db841919f0b0e88b9ee9eeab559af3",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s36_donor_ladder/S36_DONOR_ROWS.csv",
+          "sha256": "dc1d541375535f15f64bfda6b50053c2120c5946ace76195777a80f75c8b0854"
+        },
+        {
+          "path": "artifacts/s36_donor_ladder/S36_SUMMARY.json",
+          "sha256": "c5e7a8ee6df088b8958495c6952f6c57c3c1959a9202c6ac3c14e7a6d0668b7b"
+        }
+      ]
+    },
+    {
+      "run_id": "d46729c398c34492962454995f2a0f6c",
+      "stage_id": "37",
+      "started_at_utc": "2026-12-02T10:18:01+00:00",
+      "finished_at_utc": "2026-12-02T10:18:25+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "39ff1629de0142ec5e702dba2be054b062db841919f0b0e88b9ee9eeab559af3",
+      "post_sot_sha256": "4a64d096613efd490d7e9d50aeae7fad73540ff08c14cecb6f05e6132494d5a3",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s37_symmetric_donor_pool/S37_CELLS.csv",
+          "sha256": "bc8468b519ec8fc4adb80d18390503827c97428f451509ed7db242cd093aa604"
+        },
+        {
+          "path": "artifacts/s37_symmetric_donor_pool/S37_DONOR_STATS.csv",
+          "sha256": "13dffc274cd8c7435462167dec9303595dc5398702532340efda7074ca217778"
+        },
+        {
+          "path": "artifacts/s37_symmetric_donor_pool/S37_NORMALIZATION_CHECK.csv",
+          "sha256": "0c15ad8672db3e274ce8f2d41dd890774578fe364a7e570d3a4668154bd32945"
+        },
+        {
+          "path": "artifacts/s37_symmetric_donor_pool/S37_SUMMARY.json",
+          "sha256": "6fc68358c11bb2eb962028ceb8889c353b1b2953c013f60ef7102c5a78e32da1"
+        }
+      ]
     }
   ],
   "last": {
-    "run_id": "c207f4e7e1074ae38515e9bdc4efed55",
-    "stage_id": "30",
-    "started_at_utc": "2026-09-21T04:52:38+00:00",
-    "finished_at_utc": "2026-09-21T04:52:41+00:00",
+    "run_id": "d46729c398c34492962454995f2a0f6c",
+    "stage_id": "37",
+    "started_at_utc": "2026-12-02T10:18:01+00:00",
+    "finished_at_utc": "2026-12-02T10:18:25+00:00",
     "status": "GO",
     "error": null,
-    "pre_sot_sha256": "1d0203a497f6f320bced536ebcb84d48fea28fec1b68de463445026091f59f04",
-    "post_sot_sha256": "c8e6030c66d11c127d9bb728fbbf553acbf57c718ea81249e0debf4699698465",
+    "pre_sot_sha256": "39ff1629de0142ec5e702dba2be054b062db841919f0b0e88b9ee9eeab559af3",
+    "post_sot_sha256": "4a64d096613efd490d7e9d50aeae7fad73540ff08c14cecb6f05e6132494d5a3",
     "artifact_paths": [
       {
-        "path": "paper/figure_01_relative_otg_ecdf.pdf",
-        "sha256": "22e1b2d364c3c84775149810c35fe21a0b85f2be38058c9b62ec23377830186d"
+        "path": "artifacts/s37_symmetric_donor_pool/S37_CELLS.csv",
+        "sha256": "bc8468b519ec8fc4adb80d18390503827c97428f451509ed7db242cd093aa604"
       },
       {
-        "path": "paper/figure_02_operational_twin_map.pdf",
-        "sha256": "15946cf9657da39167e079f44912bf7857053a9c7cb8bb4b1fc83c6e2767aaeb"
+        "path": "artifacts/s37_symmetric_donor_pool/S37_DONOR_STATS.csv",
+        "sha256": "13dffc274cd8c7435462167dec9303595dc5398702532340efda7074ca217778"
       },
       {
-        "path": "artifacts/figure_polish/FIGURE_POLISH_SUMMARY.json",
-        "sha256": "7cc900314a96ee9f22674d84aaf455c9430b02b846a153aafe7a5a20e1a205bc"
+        "path": "artifacts/s37_symmetric_donor_pool/S37_NORMALIZATION_CHECK.csv",
+        "sha256": "0c15ad8672db3e274ce8f2d41dd890774578fe364a7e570d3a4668154bd32945"
+      },
+      {
+        "path": "artifacts/s37_symmetric_donor_pool/S37_SUMMARY.json",
+        "sha256": "6fc68358c11bb2eb962028ceb8889c353b1b2953c013f60ef7102c5a78e32da1"
       }
     ]
   },
@@ -3485,7 +4119,14 @@
     "27",
     "28",
     "29",
-    "30"
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37"
   ],
   "failed": null
 }
