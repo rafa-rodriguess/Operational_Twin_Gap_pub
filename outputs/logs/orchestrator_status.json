@@ -4079,25 +4079,45 @@
           "sha256": "be12b5539059ceabb5a8d37ea69195c377aef9b2b7022467430289707a167465"
         }
       ]
+    },
+    {
+      "run_id": "8b73b5c313a74ba1ae2435093d178d43",
+      "stage_id": "39",
+      "started_at_utc": "2026-12-02T11:18:30+00:00",
+      "finished_at_utc": "2026-12-02T11:18:36+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "761ac050aba20f6866616a61ceeaf250fb1500cb85892c192b31d6b31ee89167",
+      "post_sot_sha256": "335390cb87e74c15497a2c002ce59d7bf0cb72fa0f37b24f8675264a92c1957c",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s39_calibration_window/S39_DIRECTIONAL.csv",
+          "sha256": "9751e8b849fd91a02d4b098856b2a9ab0edc3630d13e1912d8d931f7636e8193"
+        },
+        {
+          "path": "artifacts/s39_calibration_window/S39_SUMMARY.json",
+          "sha256": "ac712a52885d986379ff42af5874ab63fe7e53d2980986431ec31d551dce6652"
+        }
+      ]
     }
   ],
   "last": {
-    "run_id": "6ede609a171841a88f90509bf929a4b8",
-    "stage_id": "38",
-    "started_at_utc": "2026-12-02T10:38:44+00:00",
-    "finished_at_utc": "2026-12-02T10:39:03+00:00",
+    "run_id": "8b73b5c313a74ba1ae2435093d178d43",
+    "stage_id": "39",
+    "started_at_utc": "2026-12-02T11:18:30+00:00",
+    "finished_at_utc": "2026-12-02T11:18:36+00:00",
     "status": "GO",
     "error": null,
-    "pre_sot_sha256": "4a64d096613efd490d7e9d50aeae7fad73540ff08c14cecb6f05e6132494d5a3",
-    "post_sot_sha256": "761ac050aba20f6866616a61ceeaf250fb1500cb85892c192b31d6b31ee89167",
+    "pre_sot_sha256": "761ac050aba20f6866616a61ceeaf250fb1500cb85892c192b31d6b31ee89167",
+    "post_sot_sha256": "335390cb87e74c15497a2c002ce59d7bf0cb72fa0f37b24f8675264a92c1957c",
     "artifact_paths": [
       {
-        "path": "artifacts/s38_otg_monitoring_daily/S38_DIRECTIONAL.csv",
-        "sha256": "cd26dd9014798251dd0fa4209d666a6cc5f0e68819b28a5525339861a0f47725"
+        "path": "artifacts/s39_calibration_window/S39_DIRECTIONAL.csv",
+        "sha256": "9751e8b849fd91a02d4b098856b2a9ab0edc3630d13e1912d8d931f7636e8193"
       },
       {
-        "path": "artifacts/s38_otg_monitoring_daily/S38_SUMMARY.json",
-        "sha256": "be12b5539059ceabb5a8d37ea69195c377aef9b2b7022467430289707a167465"
+        "path": "artifacts/s39_calibration_window/S39_SUMMARY.json",
+        "sha256": "ac712a52885d986379ff42af5874ab63fe7e53d2980986431ec31d551dce6652"
       }
     ]
   },
@@ -4139,7 +4159,8 @@
     "35",
     "36",
     "37",
-    "38"
+    "38",
+    "39"
   ],
   "failed": null
 }

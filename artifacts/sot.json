@@ -5743,6 +5743,346 @@
           "min_days": 1
         }
       }
+    },
+    "calibration_window": {
+      "status": "GO",
+      "finished_at_utc": "2026-12-02T11:18:31+00:00",
+      "models_refit": false,
+      "spec": "docs/method_amendments/CALIBRATION_WINDOW_FROZEN_SPEC.md",
+      "primary": {
+        "C1_affine_k1": {
+          "point": 0.01033246859196017,
+          "ci": {
+            "point": 0.01033246859196017,
+            "ci_low": -0.0020500161969350477,
+            "ci_high": 0.023030461089433643,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "C2_affine_minus_TS_k1": {
+          "point": 0.004784260120241308,
+          "ci": {
+            "point": 0.004784260120241308,
+            "ci_low": -0.00431529772742515,
+            "ci_high": 0.015185110837130294,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "C1_affine_k3": {
+          "point": 0.003916855680107937,
+          "ci": {
+            "point": 0.003916855680107937,
+            "ci_low": -0.003768342551643066,
+            "ci_high": 0.011277237633144982,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "C2_affine_minus_TS_k3": {
+          "point": -0.0016313527916109241,
+          "ci": {
+            "point": -0.0016313527916109241,
+            "ci_low": -0.010445245023780662,
+            "ci_high": 0.006942773833049587,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "C1_affine_k7": {
+          "point": 0.0007337631657124503,
+          "ci": {
+            "point": 0.0007337631657124503,
+            "ci_low": -0.006512876804814333,
+            "ci_high": 0.007424941472562707,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "C2_affine_minus_TS_k7": {
+          "point": -0.004814445306006411,
+          "ci": {
+            "point": -0.004814445306006411,
+            "ci_low": -0.015907241338187196,
+            "ci_high": 0.005672847482323252,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "C1_affine_k14": {
+          "point": -0.0025444912712718625,
+          "ci": {
+            "point": -0.0025444912712718625,
+            "ci_low": -0.00952825025995014,
+            "ci_high": 0.003382476044850214,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "C2_affine_minus_TS_k14": {
+          "point": -0.008092699742990723,
+          "ci": {
+            "point": -0.008092699742990723,
+            "ci_low": -0.019134224876364368,
+            "ci_high": 0.0018669751458589715,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        }
+      },
+      "k_star": null,
+      "interpretation": "no_tested_window_significantly_improved_on_zero_shot_twin",
+      "secondary": {
+        "offset_C1_k1": {
+          "point": 0.012229534976622044,
+          "ci": {
+            "point": 0.012229534976622044,
+            "ci_low": 0.0004349068399954733,
+            "ci_high": 0.024679039209411054,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": true
+          },
+          "n_targets": 13
+        },
+        "offset_C2_k1": {
+          "point": 0.006681326504903181,
+          "ci": {
+            "point": 0.006681326504903181,
+            "ci_low": -0.0010819094371969677,
+            "ci_high": 0.015773358199741187,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "offset_C1_k3": {
+          "point": 0.0061055709012754885,
+          "ci": {
+            "point": 0.0061055709012754885,
+            "ci_low": -0.002484423157123821,
+            "ci_high": 0.014772886116270725,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "offset_C2_k3": {
+          "point": 0.0005573624295566278,
+          "ci": {
+            "point": 0.0005573624295566278,
+            "ci_low": -0.005728437904825459,
+            "ci_high": 0.00741035125118277,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "offset_C1_k7": {
+          "point": 0.003987418215906105,
+          "ci": {
+            "point": 0.003987418215906105,
+            "ci_low": -0.004469637424952467,
+            "ci_high": 0.011379912738102684,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "offset_C2_k7": {
+          "point": -0.0015607902558127562,
+          "ci": {
+            "point": -0.0015607902558127562,
+            "ci_low": -0.009323568675755421,
+            "ci_high": 0.0056023855386937585,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "offset_C1_k14": {
+          "point": 0.0014788229569888645,
+          "ci": {
+            "point": 0.0014788229569888645,
+            "ci_low": -0.007676698151012512,
+            "ci_high": 0.009770965145234617,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "offset_C2_k14": {
+          "point": -0.004069385514729997,
+          "ci": {
+            "point": -0.004069385514729997,
+            "ci_low": -0.011643612836391239,
+            "ci_high": 0.0031107871789467162,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "affine_C1_k30": {
+          "point": -0.005068413719553397,
+          "ci": {
+            "point": -0.005068413719553397,
+            "ci_low": -0.021719426770631444,
+            "ci_high": 0.007257581758108568,
+            "n_units": 4,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 4
+        },
+        "affine_C2_k30": {
+          "point": 0.002098610136144813,
+          "ci": {
+            "point": 0.002098610136144813,
+            "ci_low": -0.001272965045611918,
+            "ci_high": 0.007445056831323507,
+            "n_units": 4,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 4
+        },
+        "affine_C1_kall": {
+          "point": -0.0037168698172935985,
+          "ci": {
+            "point": -0.0037168698172935985,
+            "ci_low": -0.010922864562607291,
+            "ci_high": 0.0023493190520588207,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        },
+        "affine_C2_kall": {
+          "point": -0.00926507828901246,
+          "ci": {
+            "point": -0.00926507828901246,
+            "ci_low": -0.020070105725747155,
+            "ci_high": 0.00048460287247568983,
+            "n_units": 13,
+            "n_boot": 5000,
+            "ci_level": 0.95,
+            "method": "TARGET_CLUSTER_PERCENTILE",
+            "seed": 42,
+            "excludes_zero": false
+          },
+          "n_targets": 13
+        }
+      },
+      "spearman": {
+        "rho": 0.9160839160839163,
+        "ci_low": 0.6223776223776225,
+        "ci_high": 1.0,
+        "n_donors": 12,
+        "n_boot_used": 5000,
+        "note": "indicative; donors share targets"
+      },
+      "validations": {
+        "V1_k_all_reproduces_stage36_CAL": {
+          "passed": true,
+          "max_abs": 0.0
+        },
+        "V2_calibration_rows_validation_before_test": {
+          "passed": true,
+          "n_bad": 0
+        },
+        "V3_spearman_point_matches_stage37": {
+          "passed": true,
+          "rho": 0.9160839160839163,
+          "rho_stage37": 0.9160839160839163
+        },
+        "V4_counts": {
+          "passed": true,
+          "n_directions": 40,
+          "n_targets": 13
+        }
+      }
     }
   },
   "artifacts": {
@@ -7683,6 +8023,18 @@
         "sha256": "be12b5539059ceabb5a8d37ea69195c377aef9b2b7022467430289707a167465",
         "bytes": 7591
       }
+    },
+    "calibration_window": {
+      "artifacts/s39_calibration_window/S39_DIRECTIONAL.csv": {
+        "path": "artifacts/s39_calibration_window/S39_DIRECTIONAL.csv",
+        "sha256": "9751e8b849fd91a02d4b098856b2a9ab0edc3630d13e1912d8d931f7636e8193",
+        "bytes": 11319
+      },
+      "artifacts/s39_calibration_window/S39_SUMMARY.json": {
+        "path": "artifacts/s39_calibration_window/S39_SUMMARY.json",
+        "sha256": "ac712a52885d986379ff42af5874ab63fe7e53d2980986431ec31d551dce6652",
+        "bytes": 8999
+      }
     }
   },
   "stages": {
@@ -7875,6 +8227,11 @@
       "kind": "scientific",
       "status": "GO",
       "finished_at_utc": "2026-12-02T10:38:59+00:00"
+    },
+    "calibration_window": {
+      "kind": "scientific",
+      "status": "GO",
+      "finished_at_utc": "2026-12-02T11:18:31+00:00"
     }
   },
   "tables": {},

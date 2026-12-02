@@ -1,0 +1,337 @@
+{
+  "interpretation": "no_tested_window_significantly_improved_on_zero_shot_twin",
+  "k_star": null,
+  "primary": {
+    "C1_affine_k1": {
+      "ci": {
+        "ci_high": 0.023030461089433643,
+        "ci_level": 0.95,
+        "ci_low": -0.0020500161969350477,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.01033246859196017,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.01033246859196017
+    },
+    "C1_affine_k14": {
+      "ci": {
+        "ci_high": 0.003382476044850214,
+        "ci_level": 0.95,
+        "ci_low": -0.00952825025995014,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.0025444912712718625,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.0025444912712718625
+    },
+    "C1_affine_k3": {
+      "ci": {
+        "ci_high": 0.011277237633144982,
+        "ci_level": 0.95,
+        "ci_low": -0.003768342551643066,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.003916855680107937,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.003916855680107937
+    },
+    "C1_affine_k7": {
+      "ci": {
+        "ci_high": 0.007424941472562707,
+        "ci_level": 0.95,
+        "ci_low": -0.006512876804814333,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.0007337631657124503,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.0007337631657124503
+    },
+    "C2_affine_minus_TS_k1": {
+      "ci": {
+        "ci_high": 0.015185110837130294,
+        "ci_level": 0.95,
+        "ci_low": -0.00431529772742515,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.004784260120241308,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.004784260120241308
+    },
+    "C2_affine_minus_TS_k14": {
+      "ci": {
+        "ci_high": 0.0018669751458589715,
+        "ci_level": 0.95,
+        "ci_low": -0.019134224876364368,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.008092699742990723,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.008092699742990723
+    },
+    "C2_affine_minus_TS_k3": {
+      "ci": {
+        "ci_high": 0.006942773833049587,
+        "ci_level": 0.95,
+        "ci_low": -0.010445245023780662,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.0016313527916109241,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.0016313527916109241
+    },
+    "C2_affine_minus_TS_k7": {
+      "ci": {
+        "ci_high": 0.005672847482323252,
+        "ci_level": 0.95,
+        "ci_low": -0.015907241338187196,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.004814445306006411,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.004814445306006411
+    }
+  },
+  "secondary": {
+    "affine_C1_k30": {
+      "ci": {
+        "ci_high": 0.007257581758108568,
+        "ci_level": 0.95,
+        "ci_low": -0.021719426770631444,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 4,
+        "point": -0.005068413719553397,
+        "seed": 42
+      },
+      "n_targets": 4,
+      "point": -0.005068413719553397
+    },
+    "affine_C1_kall": {
+      "ci": {
+        "ci_high": 0.0023493190520588207,
+        "ci_level": 0.95,
+        "ci_low": -0.010922864562607291,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.0037168698172935985,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.0037168698172935985
+    },
+    "affine_C2_k30": {
+      "ci": {
+        "ci_high": 0.007445056831323507,
+        "ci_level": 0.95,
+        "ci_low": -0.001272965045611918,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 4,
+        "point": 0.002098610136144813,
+        "seed": 42
+      },
+      "n_targets": 4,
+      "point": 0.002098610136144813
+    },
+    "affine_C2_kall": {
+      "ci": {
+        "ci_high": 0.00048460287247568983,
+        "ci_level": 0.95,
+        "ci_low": -0.020070105725747155,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.00926507828901246,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.00926507828901246
+    },
+    "offset_C1_k1": {
+      "ci": {
+        "ci_high": 0.024679039209411054,
+        "ci_level": 0.95,
+        "ci_low": 0.0004349068399954733,
+        "excludes_zero": true,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.012229534976622044,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.012229534976622044
+    },
+    "offset_C1_k14": {
+      "ci": {
+        "ci_high": 0.009770965145234617,
+        "ci_level": 0.95,
+        "ci_low": -0.007676698151012512,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.0014788229569888645,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.0014788229569888645
+    },
+    "offset_C1_k3": {
+      "ci": {
+        "ci_high": 0.014772886116270725,
+        "ci_level": 0.95,
+        "ci_low": -0.002484423157123821,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.0061055709012754885,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.0061055709012754885
+    },
+    "offset_C1_k7": {
+      "ci": {
+        "ci_high": 0.011379912738102684,
+        "ci_level": 0.95,
+        "ci_low": -0.004469637424952467,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.003987418215906105,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.003987418215906105
+    },
+    "offset_C2_k1": {
+      "ci": {
+        "ci_high": 0.015773358199741187,
+        "ci_level": 0.95,
+        "ci_low": -0.0010819094371969677,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.006681326504903181,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.006681326504903181
+    },
+    "offset_C2_k14": {
+      "ci": {
+        "ci_high": 0.0031107871789467162,
+        "ci_level": 0.95,
+        "ci_low": -0.011643612836391239,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.004069385514729997,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.004069385514729997
+    },
+    "offset_C2_k3": {
+      "ci": {
+        "ci_high": 0.00741035125118277,
+        "ci_level": 0.95,
+        "ci_low": -0.005728437904825459,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": 0.0005573624295566278,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": 0.0005573624295566278
+    },
+    "offset_C2_k7": {
+      "ci": {
+        "ci_high": 0.0056023855386937585,
+        "ci_level": 0.95,
+        "ci_low": -0.009323568675755421,
+        "excludes_zero": false,
+        "method": "TARGET_CLUSTER_PERCENTILE",
+        "n_boot": 5000,
+        "n_units": 13,
+        "point": -0.0015607902558127562,
+        "seed": 42
+      },
+      "n_targets": 13,
+      "point": -0.0015607902558127562
+    }
+  },
+  "spearman": {
+    "ci_high": 1.0,
+    "ci_low": 0.6223776223776225,
+    "n_boot_used": 5000,
+    "n_donors": 12,
+    "note": "indicative; donors share targets",
+    "rho": 0.9160839160839163
+  },
+  "spec": "docs/method_amendments/CALIBRATION_WINDOW_FROZEN_SPEC.md",
+  "validations": {
+    "V1_k_all_reproduces_stage36_CAL": {
+      "max_abs": 0.0,
+      "passed": true
+    },
+    "V2_calibration_rows_validation_before_test": {
+      "n_bad": 0,
+      "passed": true
+    },
+    "V3_spearman_point_matches_stage37": {
+      "passed": true,
+      "rho": 0.9160839160839163,
+      "rho_stage37": 0.9160839160839163
+    },
+    "V4_counts": {
+      "n_directions": 40,
+      "n_targets": 13,
+      "passed": true
+    }
+  }
+}
