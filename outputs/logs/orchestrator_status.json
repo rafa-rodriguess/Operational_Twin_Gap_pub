@@ -4099,25 +4099,45 @@
           "sha256": "ac712a52885d986379ff42af5874ab63fe7e53d2980986431ec31d551dce6652"
         }
       ]
+    },
+    {
+      "run_id": "c77c7e77b75849c3956d79fa9acc7eb7",
+      "stage_id": "40",
+      "started_at_utc": "2026-12-02T12:04:44+00:00",
+      "finished_at_utc": "2026-12-02T12:04:54+00:00",
+      "status": "GO",
+      "error": null,
+      "pre_sot_sha256": "335390cb87e74c15497a2c002ce59d7bf0cb72fa0f37b24f8675264a92c1957c",
+      "post_sot_sha256": "e1be63d8a2f7446db9d3d453ab802ae6460ab7af113d881b08af3cd013cae3b0",
+      "artifact_paths": [
+        {
+          "path": "artifacts/s40_chronology_check/S40_DIRECTIONS.csv",
+          "sha256": "c1b46efd0efe79ebfd815256b000abf51bcc1bb3da3e7f105e7585a492bec612"
+        },
+        {
+          "path": "artifacts/s40_chronology_check/S40_SUMMARY.json",
+          "sha256": "c6022ba5250d626730a2a0b3d8fdaf4cac3a1b7cc1e052efc69cfa3501be6684"
+        }
+      ]
     }
   ],
   "last": {
-    "run_id": "8b73b5c313a74ba1ae2435093d178d43",
-    "stage_id": "39",
-    "started_at_utc": "2026-12-02T11:18:30+00:00",
-    "finished_at_utc": "2026-12-02T11:18:36+00:00",
+    "run_id": "c77c7e77b75849c3956d79fa9acc7eb7",
+    "stage_id": "40",
+    "started_at_utc": "2026-12-02T12:04:44+00:00",
+    "finished_at_utc": "2026-12-02T12:04:54+00:00",
     "status": "GO",
     "error": null,
-    "pre_sot_sha256": "761ac050aba20f6866616a61ceeaf250fb1500cb85892c192b31d6b31ee89167",
-    "post_sot_sha256": "335390cb87e74c15497a2c002ce59d7bf0cb72fa0f37b24f8675264a92c1957c",
+    "pre_sot_sha256": "335390cb87e74c15497a2c002ce59d7bf0cb72fa0f37b24f8675264a92c1957c",
+    "post_sot_sha256": "e1be63d8a2f7446db9d3d453ab802ae6460ab7af113d881b08af3cd013cae3b0",
     "artifact_paths": [
       {
-        "path": "artifacts/s39_calibration_window/S39_DIRECTIONAL.csv",
-        "sha256": "9751e8b849fd91a02d4b098856b2a9ab0edc3630d13e1912d8d931f7636e8193"
+        "path": "artifacts/s40_chronology_check/S40_DIRECTIONS.csv",
+        "sha256": "c1b46efd0efe79ebfd815256b000abf51bcc1bb3da3e7f105e7585a492bec612"
       },
       {
-        "path": "artifacts/s39_calibration_window/S39_SUMMARY.json",
-        "sha256": "ac712a52885d986379ff42af5874ab63fe7e53d2980986431ec31d551dce6652"
+        "path": "artifacts/s40_chronology_check/S40_SUMMARY.json",
+        "sha256": "c6022ba5250d626730a2a0b3d8fdaf4cac3a1b7cc1e052efc69cfa3501be6684"
       }
     ]
   },
@@ -4160,7 +4180,8 @@
     "36",
     "37",
     "38",
-    "39"
+    "39",
+    "40"
   ],
   "failed": null
 }

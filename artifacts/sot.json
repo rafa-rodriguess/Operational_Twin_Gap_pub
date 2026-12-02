@@ -6083,6 +6083,18 @@
           "n_targets": 13
         }
       }
+    },
+    "chronology_check": {
+      "status": "GO",
+      "finished_at_utc": "2026-12-02T12:04:54+00:00",
+      "n_directions": 35,
+      "n_donor_train_before_target_test": 33,
+      "n_overlapping": 2,
+      "max_overlap_days": 8,
+      "overlapping": [
+        "PS_045->PS_046",
+        "PS_045->PS_047"
+      ]
     }
   },
   "artifacts": {
@@ -8035,6 +8047,18 @@
         "sha256": "ac712a52885d986379ff42af5874ab63fe7e53d2980986431ec31d551dce6652",
         "bytes": 8999
       }
+    },
+    "chronology_check": {
+      "artifacts/s40_chronology_check/S40_DIRECTIONS.csv": {
+        "path": "artifacts/s40_chronology_check/S40_DIRECTIONS.csv",
+        "sha256": "c1b46efd0efe79ebfd815256b000abf51bcc1bb3da3e7f105e7585a492bec612",
+        "bytes": 2358
+      },
+      "artifacts/s40_chronology_check/S40_SUMMARY.json": {
+        "path": "artifacts/s40_chronology_check/S40_SUMMARY.json",
+        "sha256": "c6022ba5250d626730a2a0b3d8fdaf4cac3a1b7cc1e052efc69cfa3501be6684",
+        "bytes": 181
+      }
     }
   },
   "stages": {
@@ -8232,6 +8256,11 @@
       "kind": "scientific",
       "status": "GO",
       "finished_at_utc": "2026-12-02T11:18:31+00:00"
+    },
+    "chronology_check": {
+      "kind": "scientific",
+      "status": "GO",
+      "finished_at_utc": "2026-12-02T12:04:54+00:00"
     }
   },
   "tables": {},

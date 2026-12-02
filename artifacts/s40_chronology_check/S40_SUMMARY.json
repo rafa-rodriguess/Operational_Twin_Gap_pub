@@ -1,0 +1,10 @@
+{
+  "max_overlap_days": 8,
+  "n_directions": 35,
+  "n_donor_train_before_target_test": 33,
+  "n_overlapping": 2,
+  "overlapping": [
+    "PS_045->PS_046",
+    "PS_045->PS_047"
+  ]
+}
